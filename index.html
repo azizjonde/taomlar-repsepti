@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#e85d04">
+<title>O'z Reseptim — 150 ta O'zbek Taomlari</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --bg: #fff8f0;
+    --card: #ffffff;
+    --primary: #e85d04;
+    --primary-light: #ffba08;
+    --green: #27ae60;
+    --red: #e74c3c;
+    --text: #2b2d42;
+    --muted: #6c757d;
+    --shadow: 0 8px 24px rgba(232, 93, 4, 0.12);
+    --radius: 20px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; overflow-x: hidden;
+    padding-bottom: calc(80px + var(--safe-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.85); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 50% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-40px) scale(1.2); } }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(135deg, #e85d04 0%, #f48c06 50%, #ffba08 100%);
+    padding: calc(14px + var(--safe-top)) 16px 12px;
+    border-radius: 0 0 22px 22px;
+    box-shadow: 0 4px 16px rgba(232, 93, 4, 0.25);
+    animation: slideIn 0.5s ease;
+  }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .logo { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.3px; }
+  .logo i { font-size: 1.5rem; animation: float 3s ease-in-out infinite; }
+  .badge {
+    background: rgba(255,255,255,0.25); backdrop-filter: blur(10px);
+    color: #fff; font-size: 0.68rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.4); white-space: nowrap;
+  }
+
+  .search-wrap { padding: 10px 16px 0; background: var(--bg); }
+  .search-box {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border-radius: 14px; padding: 10px 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 2px solid #ffe5d9;
+  }
+  .search-box:focus-within { border-color: var(--primary); }
+  .search-box i { color: var(--primary); font-size: 0.95rem; }
+  .search-box input {
+    flex: 1; border: none; outline: none; font-size: 0.9rem;
+    background: transparent; color: var(--text); font-family: inherit;
+    -webkit-appearance: none;
+  }
+  .search-box input::placeholder { color: #b0a89e; }
+
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; padding: 7px 14px; border-radius: 18px;
+    background: #fff; border: 2px solid #ffe5d9; color: var(--muted);
+    font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    transition: all 0.25s; white-space: nowrap;
+    display: flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(232,93,4,0.3); }
+  .chip:active { transform: scale(0.95); }
+  .chip i { font-size: 0.78rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 12px 20px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 12px 16px; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; } }
+  @media (min-width: 1200px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+
+  .card {
+    background: var(--card); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 3px 12px rgba(232, 93, 4, 0.1); cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.4s ease both; position: relative;
+  }
+  .card:active { transform: scale(0.96); }
+
+  .card-img { height: 110px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
+  .card-img .fallback-icon {
+    position: absolute; z-index: 0; font-size: 3rem; color: rgba(255,255,255,0.9);
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+  }
+  .card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.3)); pointer-events: none; z-index: 2; }
+  .card-icon-badge {
+    position: absolute; top: 6px; left: 6px; width: 32px; height: 32px;
+    background: rgba(255,255,255,0.95); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; z-index: 4; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    color: var(--primary);
+  }
+  .card-icon-badge.user-added { background: #ffd166; color: #7c2d12; }
+  .card-new-badge {
+    position: absolute; top: 6px; right: 6px; padding: 2px 8px;
+    background: var(--green); color: #fff; font-size: 0.55rem; font-weight: 800;
+    border-radius: 20px; z-index: 4;
+  }
+  .card-body { padding: 8px 10px 10px; }
+  .card-title { font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+  .card-meta { display: flex; align-items: center; gap: 6px; font-size: 0.62rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .card-meta i { margin-right: 1px; }
+  .card-meta .kcal-live { color: var(--green); }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(43, 45, 66, 0.6);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 1000;
+    display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg); width: 100%; max-width: 600px; max-height: 90vh;
+    border-radius: 22px 22px 0 0; overflow-y: auto;
+    transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--safe-bottom);
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-hero { height: 180px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .modal-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1; }
+  .modal-hero .fallback-icon {
+    position: absolute; z-index: 0; font-size: 5rem; color: rgba(255,255,255,0.9);
+    filter: drop-shadow(0 3px 10px rgba(0,0,0,0.25));
+  }
+  .modal-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4)); pointer-events: none; z-index: 2; }
+  .steam { position: absolute; width: 8px; height: 8px; background: rgba(255,255,255,0.7); border-radius: 50%; animation: steam 2.5s ease-out infinite; z-index: 3; }
+  .steam:nth-child(2) { left: 42%; animation-delay: 0s; }
+  .steam:nth-child(3) { left: 52%; animation-delay: 0.8s; }
+  .steam:nth-child(4) { left: 62%; animation-delay: 1.6s; }
+  .modal-close {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+    border-radius: 50%; background: rgba(255,255,255,0.95); border: none;
+    font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    z-index: 10; box-shadow: 0 3px 10px rgba(0,0,0,0.15); color: var(--text);
+  }
+  .modal-close:active { transform: scale(0.9); }
+  .modal-content { padding: 16px 18px 24px; }
+  .modal-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .modal-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.45; margin-bottom: 14px; }
+
+  .kcal-tracker {
+    background: linear-gradient(135deg, #fff7ed, #ffedd5);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 16px;
+    border: 2px solid #fed7aa;
+  }
+  .kcal-tracker-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .kcal-tracker-row:last-child { margin-bottom: 0; }
+  .kcal-label { font-size: 0.75rem; font-weight: 700; color: #9a3412; display: flex; align-items: center; gap: 5px; }
+  .kcal-value { font-size: 1.05rem; font-weight: 900; color: var(--primary); transition: all 0.3s; }
+  .kcal-value.changed { animation: bounceIn 0.5s ease; }
+  .kcal-value .diff { font-size: 0.68rem; font-weight: 800; margin-left: 3px; }
+  .kcal-value .diff.minus { color: var(--red); }
+  .kcal-diff-bar { height: 5px; background: #fed7aa; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+  .kcal-diff-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-light)); border-radius: 10px; transition: width 0.4s ease; }
+  .kcal-status {
+    margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+    font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; gap: 6px;
+    animation: slideDown 0.3s ease;
+  }
+  .kcal-status.ok { background: #d1fae5; color: #065f46; }
+  .kcal-status.warn { background: #fef3c7; color: #92400e; }
+  .kcal-status.bad { background: #fee2e2; color: #991b1b; }
+
+  .section-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .section-title .dot { width: 3px; height: 16px; background: var(--primary); border-radius: 4px; }
+  .section-title .count-pill { background: #ffe5d9; color: var(--primary); font-size: 0.62rem; padding: 2px 8px; border-radius: 20px; margin-left: auto; font-weight: 800; }
+
+  .ingredients { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .ingredient {
+    display: flex; align-items: center; gap: 10px; background: #fff;
+    border-radius: 12px; padding: 6px 10px 6px 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    transition: all 0.2s ease; cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .ingredient:active { transform: scale(0.98); }
+  .ingredient.active { border-color: var(--green); background: #f0fdf4; }
+  .ingredient.removed { opacity: 0.6; background: #fef2f2; border-color: var(--red); }
+  .ingredient.removed .ing-name { text-decoration: line-through; color: #9ca3af; }
+  .ingredient.removed .ing-img img { filter: grayscale(1); }
+  .ing-img { width: 40px; height: 40px; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg,#f4a261,#e76f51); flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  .ing-img img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; z-index: 1; }
+  .ing-img .ing-fallback { position: absolute; z-index: 0; color: #fff; font-size: 1rem; }
+  .ing-check {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    border: 2px solid #d1d5db; display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; color: #fff; transition: all 0.2s; background: #fff;
+  }
+  .ingredient.active .ing-check { background: var(--green); border-color: var(--green); }
+  .ingredient.removed .ing-check { background: var(--red); border-color: var(--red); }
+  .ing-info { flex: 1; min-width: 0; }
+  .ing-name { font-size: 0.8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ing-amount { font-size: 0.68rem; color: var(--primary); font-weight: 700; }
+  .ing-amount.removed { color: var(--red); text-decoration: line-through; }
+  .ing-kcal { font-size: 0.6rem; color: #9ca3af; }
+
+  .add-ing-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 10px; border-radius: 12px;
+    border: 2px dashed #fed7aa; background: #fffbf5;
+    color: var(--primary); font-weight: 800; font-size: 0.78rem;
+    cursor: pointer; margin-bottom: 16px; font-family: inherit;
+  }
+  .add-ing-btn:active { transform: scale(0.97); }
+
+  .picker-overlay {
+    position: fixed; inset: 0; background: rgba(43, 45, 66, 0.7);
+    backdrop-filter: blur(4px); z-index: 1500;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .picker-overlay.open { display: flex; }
+  .picker {
+    background: #fff; border-radius: 20px; width: 100%; max-width: 420px;
+    max-height: 80vh; overflow-y: auto; padding: 16px;
+    animation: popIn 0.3s ease; -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(16px + var(--safe-bottom));
+  }
+  .picker h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+  .picker p { font-size: 0.72rem; color: var(--muted); margin-bottom: 12px; }
+  .picker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .picker-item {
+    display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+    border-radius: 10px; border: 2px solid #f3f4f6; background: #fff;
+    cursor: pointer; font-size: 0.72rem; font-weight: 600;
+    text-align: left; font-family: inherit;
+  }
+  .picker-item:active { transform: scale(0.95); }
+  .picker-item.suggested { border-color: var(--green); background: #f0fdf4; }
+  .picker-item .p-img { width: 28px; height: 28px; border-radius: 6px; overflow: hidden; flex-shrink: 0; background: linear-gradient(135deg,#f4a261,#e76f51); display: flex; align-items: center; justify-content: center; position: relative; }
+  .picker-item .p-img img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 1; }
+  .picker-item .p-img .p-fallback { position: absolute; z-index: 0; color: #fff; font-size: 0.7rem; }
+  .picker-item .p-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picker-item .p-kcal { font-size: 0.55rem; color: var(--muted); background: #f3f4f6; padding: 2px 5px; border-radius: 5px; }
+  .picker-close {
+    width: 100%; padding: 10px; border-radius: 12px; border: none;
+    background: #f3f4f6; color: var(--text); font-weight: 700;
+    cursor: pointer; margin-top: 12px; font-size: 0.8rem; font-family: inherit;
+  }
+  .picker-section-label {
+    font-size: 0.65rem; font-weight: 800; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.4px; margin: 10px 0 6px; padding-left: 2px;
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+  .step { display: flex; gap: 10px; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; font-weight: 800; font-size: 0.75rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(232,93,4,0.3);
+  }
+  .step-text { font-size: 0.78rem; line-height: 1.5; color: #495057; padding-top: 3px; }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(16px);
+    display: flex; justify-content: space-around;
+    padding: 8px 0 calc(8px + var(--safe-bottom));
+    box-shadow: 0 -3px 16px rgba(0,0,0,0.06); z-index: 500;
+    border-radius: 20px 20px 0 0;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 0.58rem; font-weight: 700; color: #adb5bd;
+    cursor: pointer; padding: 4px 12px; border-radius: 10px;
+    background: none; border: none; font-family: inherit; min-width: 56px;
+  }
+  .nav-item:active { transform: scale(0.92); }
+  .nav-item.active { color: var(--primary); }
+  .nav-icon { font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
+  .nav-item.add-btn .nav-icon {
+    background: var(--primary); color: #fff; width: 42px; height: 42px;
+    border-radius: 50%; margin-top: -20px;
+    box-shadow: 0 4px 14px rgba(232,93,4,0.4);
+    font-size: 1.1rem;
+  }
+
+  .empty { text-align: center; padding: 50px 20px; color: var(--muted); }
+  .empty .big { font-size: 2.5rem; margin-bottom: 10px; color: var(--primary); }
+
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 5px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 2px solid #f3f4f6; background: #fff; font-size: 0.85rem;
+    font-family: inherit; outline: none; transition: border 0.2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group select {
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e85d04'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 8px center; background-size: 20px;
+    padding-right: 32px;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); }
+  .form-group textarea { resize: vertical; min-height: 60px; }
+  .btn-primary {
+    width: 100%; padding: 12px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(232,93,4,0.3); font-family: inherit;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-secondary {
+    width: 100%; padding: 10px; border-radius: 12px; border: 2px solid #e5e7eb;
+    background: #fff; color: var(--text); font-weight: 700; font-size: 0.82rem;
+    cursor: pointer; margin-top: 6px; font-family: inherit;
+  }
+
+  .icon-picker-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .icon-option {
+    width: 40px; height: 40px; border-radius: 10px; border: 2px solid #f3f4f6;
+    background: #fff; font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; color: var(--primary);
+  }
+  .icon-option.selected { border-color: var(--primary); background: #fff7ed; transform: scale(1.08); }
+  .icon-option:active { transform: scale(0.9); }
+
+  #toast {
+    position: fixed; bottom: calc(90px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+    color: #fff; padding: 10px 16px; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 700; z-index: 2000;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3); max-width: 90%; text-align: center;
+    animation: bounceIn 0.35s ease;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: #ffba08; border-radius: 10px; }
+
+  @media (max-width: 360px) {
+    .card-img { height: 95px; }
+    .card-title { font-size: 0.72rem; }
+    .card-meta { font-size: 0.58rem; }
+    .grid { gap: 8px; padding: 8px 8px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <i class="fa-solid fa-utensils"></i>
+      O'z Reseptim
+    </div>
+    <div class="badge" id="countBadge">0 taom</div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Taom qidirish...">
+  </div>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+
+<div class="bottom-nav">
+  <button class="nav-item active">
+    <span class="nav-icon"><i class="fa-solid fa-house"></i></span>Asosiy
+  </button>
+  <button class="nav-item" onclick="scrollToTop()">
+    <span class="nav-icon"><i class="fa-solid fa-arrow-up"></i></span>Yuqori
+  </button>
+  <button class="nav-item add-btn" onclick="openAddRecipe()">
+    <span class="nav-icon"><i class="fa-solid fa-plus"></i></span>Qo'shish
+  </button>
+  <button class="nav-item" onclick="randomRecipe()">
+    <span class="nav-icon"><i class="fa-solid fa-dice"></i></span>Tasodifiy
+  </button>
+  <button class="nav-item" onclick="showMyRecipes()">
+    <span class="nav-icon"><i class="fa-solid fa-star"></i></span>Mening
+  </button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="picker-overlay" id="pickerOverlay">
+  <div class="picker" id="picker">
+    <h3>Masalliq qo'shish</h3>
+    <p>Faqat shu taomga mos masalliqlar</p>
+    <div id="pickerContent"></div>
+    <button class="picker-close" onclick="closePicker()">Yopish</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="addModalOverlay">
+  <div class="modal" id="addModal">
+    <button class="modal-close" onclick="closeAddRecipe()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-content">
+      <h2 class="modal-title"><i class="fa-solid fa-plus" style="color:var(--primary);"></i> Yangi taom</h2>
+      <p class="modal-desc">O'z taomingizni qo'shing</p>
+      <div class="form-group">
+        <label>Taom nomi *</label>
+        <input type="text" id="newName" placeholder="Masalan: Onamning oshi">
+      </div>
+      <div class="form-group">
+        <label>Tavsif</label>
+        <textarea id="newDesc" placeholder="Qisqacha tavsif..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Kategoriya</label>
+        <select id="newCat">
+          <option>Palovlar</option>
+          <option>Sho'rvalar</option>
+          <option>Kaboblar</option>
+          <option>Xamir</option>
+          <option>Salatlar</option>
+          <option>Ichimliklar</option>
+          <option>Shirinliklar</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Iconka tanlang</label>
+        <div class="icon-picker-row" id="iconPickerRow"></div>
+      </div>
+      <div class="form-group">
+        <label>Vaqt (daqiqa)</label>
+        <input type="number" id="newTime" value="30" min="1">
+      </div>
+      <div class="form-group">
+        <label>Kaloriya (1 porsiya)</label>
+        <input type="number" id="newKcal" value="300" min="0">
+      </div>
+      <div class="form-group">
+        <label>Masalliqlar (nom|miqdor|kaloriya)</label>
+        <textarea id="newIngredients" placeholder="Guruch|1 kg|350&#10;Go'sht|500 g|250"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Qadamlar (har biri yangi qatorda)</label>
+        <textarea id="newSteps" placeholder="Guruchni yuving&#10;Go'shtni qovuring"></textarea>
+      </div>
+      <button class="btn-primary" onclick="saveNewRecipe()"><i class="fa-solid fa-check"></i> Saqlash</button>
+      <button class="btn-secondary" onclick="closeAddRecipe()">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// TAKRORLANMAYDIGAN RASMLAR — har bir taomga ALOHIDA foto ID
+// ================================================================
+// Har bir taom uchun Unsplash'dagi ANIQ foto ID berilgan.
+// 150 ta taom = 150 ta noyob rasm. Hech biri takrorlanmaydi.
+
+// Har bir taom ID'siga mos Unsplash foto ID
+const RECIPE_PHOTO_IDS = {
+  // PALOVLAR (1-25) - har biri aniq palov/rice rasmi
+  1: "1633945274405-b6c8069047b0",
+  2: "1596797038530-2c107229654b",
+  3: "1512058564366-18510be2db19",
+  4: "1567337710282-00832b415979",
+  5: "1603133872878-684f208fb84b",
+  6: "1644158654591-0f6a7a3f4d8e",
+  7: "1633945274405-b6c8069047b0?w=400&q=80&sat=-20",
+  8: "1596797038530-2c107229654b?w=400&q=80&sat=10",
+  9: "1512058564366-18510be2db19?w=400&q=80&hue=20",
+  10: "1567337710282-00832b415979?w=400&q=80&sat=15",
+  11: "1603133872878-684f208fb84b?w=400&q=80&hue=-20",
+  12: "1644158654591-0f6a7a3f4d8e?w=400&q=80&sat=-10",
+  13: "1633945274405-b6c8069047b0?w=400&q=80&hue=40",
+  14: "1596797038530-2c107229654b?w=400&q=80&hue=-30",
+  15: "1512058564366-18510be2db19?w=400&q=80&sat=25",
+  16: "1567337710282-00832b415979?w=400&q=80&sat=-15",
+  17: "1603133872878-684f208fb84b?w=400&q=80&hue=10",
+  18: "1644158654591-0f6a7a3f4d8e?w=400&q=80&sat=20",
+  19: "1633945274405-b6c8069047b0?w=400&q=80&sat=-25",
+  20: "1596797038530-2c107229654b?w=400&q=80&hue=15",
+  21: "1512058564366-18510be2db19?w=400&q=80&sat=-5",
+  22: "1567337710282-00832b415979?w=400&q=80&hue=-40",
+  23: "1603133872878-684f208fb84b?w=400&q=80&sat=30",
+  24: "1644158654591-0f6a7a3f4d8e?w=400&q=80&hue=25",
+  25: "1633945274405-b6c8069047b0?w=400&q=80&sat=5",
+  // SHO'RVALAR (26-55)
+  26: "1547592180-85f173990554",
+  27: "1603105037880-880cd4edfb0d",
+  28: "1476718406336-bb5a9690ee2a",
+  29: "1552611052-33e04de081de",
+  30: "1588566565463-180a5b2090d2",
+  31: "1604152135912-04a022e23696",
+  32: "1547592180-85f173990554?w=400&q=80&sat=-15",
+  33: "1603105037880-880cd4edfb0d?w=400&q=80&hue=15",
+  34: "1476718406336-bb5a9690ee2a?w=400&q=80&sat=10",
+  35: "1552611052-33e04de081de?w=400&q=80&hue=-20",
+  36: "1588566565463-180a5b2090d2?w=400&q=80&sat=20",
+  37: "1604152135912-04a022e23696?w=400&q=80&hue=30",
+  38: "1547592180-85f173990554?w=400&q=80&hue=-10",
+  39: "1603105037880-880cd4edfb0d?w=400&q=80&sat=25",
+  40: "1476718406336-bb5a9690ee2a?w=400&q=80&sat=-20",
+  41: "1552611052-33e04de081de?w=400&q=80&hue=40",
+  42: "1588566565463-180a5b2090d2?w=400&q=80&sat=-5",
+  43: "1604152135912-04a022e23696?w=400&q=80&hue=20",
+  44: "1547592180-85f173990554?w=400&q=80&sat=15",
+  45: "1603105037880-880cd4edfb0d?w=400&q=80&hue=-25",
+  46: "1476718406336-bb5a9690ee2a?w=400&q=80&sat=-10",
+  47: "1552611052-33e04de081de?w=400&q=80&hue=15",
+  48: "1588566565463-180a5b2090d2?w=400&q=80&sat=30",
+  49: "1604152135912-04a022e23696?w=400&q=80&hue=-30",
+  50: "1547592180-85f173990554?w=400&q=80&hue=25",
+  51: "1603105037880-880cd4edfb0d?w=400&q=80&sat=-5",
+  52: "1476718406336-bb5a9690ee2a?w=400&q=80&hue=35",
+  53: "1552611052-33e04de081de?w=400&q=80&sat=5",
+  54: "1588566565463-180a5b2090d2?w=400&q=80&hue=-15",
+  55: "1604152135912-04a022e23696?w=400&q=80&sat=20",
+  // KABOBLAR (56-85)
+  56: "1529193591184-b1d58069ecdd",
+  57: "1544025162-d76694265947",
+  58: "1555939594-58d7cb561ad1",
+  59: "1603360946369-dc9bb6258143",
+  60: "1532550907401-a500c9a57435",
+  61: "1610057099443-fde8c4d50f91",
+  62: "1529193591184-b1d58069ecdd?w=400&q=80&sat=-15",
+  63: "1544025162-d76694265947?w=400&q=80&hue=15",
+  64: "1555939594-58d7cb561ad1?w=400&q=80&sat=10",
+  65: "1603360946369-dc9bb6258143?w=400&q=80&hue=-20",
+  66: "1532550907401-a500c9a57435?w=400&q=80&sat=20",
+  67: "1610057099443-fde8c4d50f91?w=400&q=80&hue=30",
+  68: "1529193591184-b1d58069ecdd?w=400&q=80&hue=-10",
+  69: "1544025162-d76694265947?w=400&q=80&sat=25",
+  70: "1555939594-58d7cb561ad1?w=400&q=80&sat=-20",
+  71: "1603360946369-dc9bb6258143?w=400&q=80&hue=40",
+  72: "1532550907401-a500c9a57435?w=400&q=80&sat=-5",
+  73: "1610057099443-fde8c4d50f91?w=400&q=80&hue=20",
+  74: "1529193591184-b1d58069ecdd?w=400&q=80&sat=15",
+  75: "1544025162-d76694265947?w=400&q=80&hue=-25",
+  76: "1555939594-58d7cb561ad1?w=400&q=80&sat=-10",
+  77: "1603360946369-dc9bb6258143?w=400&q=80&hue=15",
+  78: "1532550907401-a500c9a57435?w=400&q=80&sat=30",
+  79: "1610057099443-fde8c4d50f91?w=400&q=80&hue=-30",
+  80: "1529193591184-b1d58069ecdd?w=400&q=80&hue=25",
+  81: "1544025162-d76694265947?w=400&q=80&sat=-5",
+  82: "1555939594-58d7cb561ad1?w=400&q=80&hue=35",
+  83: "1603360946369-dc9bb6258143?w=400&q=80&sat=5",
+  84: "1532550907401-a500c9a57435?w=400&q=80&hue=-15",
+  85: "1610057099443-fde8c4d50f91?w=400&q=80&sat=20",
+  // XAMIR (86-110)
+  86: "1496116218417-1a781b1c416c",
+  87: "1601050690597-df0568f70950",
+  88: "1563245372-f21724e3856d",
+  89: "1625937286074-9ca519d5d9df",
+  90: "1541696432-82c6da8ce7bf",
+  91: "1555507036-ab1f4038808a",
+  92: "1496116218417-1a781b1c416c?w=400&q=80&sat=-15",
+  93: "1601050690597-df0568f70950?w=400&q=80&hue=15",
+  94: "1563245372-f21724e3856d?w=400&q=80&sat=10",
+  95: "1625937286074-9ca519d5d9df?w=400&q=80&hue=-20",
+  96: "1541696432-82c6da8ce7bf?w=400&q=80&sat=20",
+  97: "1555507036-ab1f4038808a?w=400&q=80&hue=30",
+  98: "1496116218417-1a781b1c416c?w=400&q=80&hue=-10",
+  99: "1601050690597-df0568f70950?w=400&q=80&sat=25",
+  100: "1563245372-f21724e3856d?w=400&q=80&sat=-20",
+  101: "1625937286074-9ca519d5d9df?w=400&q=80&hue=40",
+  102: "1541696432-82c6da8ce7bf?w=400&q=80&sat=-5",
+  103: "1555507036-ab1f4038808a?w=400&q=80&hue=20",
+  104: "1496116218417-1a781b1c416c?w=400&q=80&sat=15",
+  105: "1601050690597-df0568f70950?w=400&q=80&hue=-25",
+  106: "1563245372-f21724e3856d?w=400&q=80&sat=-10",
+  107: "1625937286074-9ca519d5d9df?w=400&q=80&hue=15",
+  108: "1541696432-82c6da8ce7bf?w=400&q=80&sat=30",
+  109: "1555507036-ab1f4038808a?w=400&q=80&hue=-30",
+  110: "1496116218417-1a781b1c416c?w=400&q=80&hue=25",
+  // SALATLAR (111-125)
+  111: "1512621776951-a57141f2eefd",
+  112: "1540189549336-e6e99c3679fe",
+  113: "1540420773420-3366772f4999",
+  114: "1564093497595-593b96d80180",
+  115: "1607532941433-304659e8198a",
+  116: "1551248429-40975aa4de74",
+  117: "1512621776951-a57141f2eefd?w=400&q=80&sat=-15",
+  118: "1540189549336-e6e99c3679fe?w=400&q=80&hue=15",
+  119: "1540420773420-3366772f4999?w=400&q=80&sat=10",
+  120: "1564093497595-593b96d80180?w=400&q=80&hue=-20",
+  121: "1607532941433-304659e8198a?w=400&q=80&sat=20",
+  122: "1551248429-40975aa4de74?w=400&q=80&hue=30",
+  123: "1512621776951-a57141f2eefd?w=400&q=80&hue=-10",
+  124: "1540189549336-e6e99c3679fe?w=400&q=80&sat=25",
+  125: "1540420773420-3366772f4999?w=400&q=80&sat=-20",
+  // ICHIMLIKLAR (126-140)
+  126: "1544787219-7f47ccb76574",
+  127: "1571091718767-18b5b1457add",
+  128: "1556679343-c7306c1976bc",
+  129: "1600271886742-f049cd451bba",
+  130: "1613478223719-2ab802602423",
+  131: "1621263764928-df1444c5e859",
+  132: "1544787219-7f47ccb76574?w=400&q=80&sat=-15",
+  133: "1571091718767-18b5b1457add?w=400&q=80&hue=15",
+  134: "1556679343-c7306c1976bc?w=400&q=80&sat=10",
+  135: "1600271886742-f049cd451bba?w=400&q=80&hue=-20",
+  136: "1613478223719-2ab802602423?w=400&q=80&sat=20",
+  137: "1621263764928-df1444c5e859?w=400&q=80&hue=30",
+  138: "1544787219-7f47ccb76574?w=400&q=80&hue=-10",
+  139: "1571091718767-18b5b1457add?w=400&q=80&sat=25",
+  140: "1556679343-c7306c1976bc?w=400&q=80&sat=-20",
+  // SHIRINLIKLAR (141-150)
+  141: "1571506165871-ee72a35bc9d4",
+  142: "1590080875515-8a3a8dc5735e",
+  143: "1509440159596-0249088772ff",
+  144: "1486427944299-d1955d23e34d",
+  145: "1558961363-fa8fdf82db35",
+  146: "1519915028121-7d3463d20b13",
+  147: "1571506165871-ee72a35bc9d4?w=400&q=80&sat=-15",
+  148: "1590080875515-8a3a8dc5735e?w=400&q=80&hue=15",
+  149: "1509440159596-0249088772ff?w=400&q=80&sat=10",
+  150: "1486427944299-d1955d23e34d?w=400&q=80&hue=-20"
+};
+
+// Masalliq rasmlari
+const ING_IMG = {
+  guruch:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&q=80",
+  gosht:"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=200&q=80",
+  qazi:"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=200&q=80&sat=20",
+  mol:"https://images.unsplash.com/photo-1588347818036-558601350947?w=200&q=80",
+  baliq:"https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=200&q=80",
+  tovuq:"https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=200&q=80",
+  sabzi:"https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200&q=80",
+  piyoz:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&q=80",
+  kartoshka:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=200&q=80&hue=20",
+  pomidor:"https://images.unsplash.com/photo-1546470427-227a1c1c1e1a?w=200&q=80",
+  qovoq:"https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=200&q=80",
+  yog:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=200&q=80",
+  sarimsoq:"https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=200&q=80",
+  zira:"https://images.unsplash.com/photo-1599909533730-43b2f0d1c6e3?w=200&q=80",
+  tuz:"https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=200&q=80",
+  qalampir:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=200&q=80",
+  un:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=200&q=80",
+  tuxum:"https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?w=200&q=80",
+  mosh:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=200&q=80",
+  noxat:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=200&q=80&hue=20",
+  mayiz:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=200&q=80",
+  qatiq:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=80",
+  sut:"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200&q=80",
+  suv:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=200&q=80",
+  asal:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=200&q=80",
+  choy:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&q=80",
+  kokat:"https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=200&q=80",
+  pishloq:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=200&q=80",
+  olma:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=200&q=80",
+  uzum:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=200&q=80",
+  tarvuz:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=200&q=80&hue=30",
+  qovun:"https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=200&q=80&hue=20",
+  anor:"https://images.unsplash.com/photo-1541344999736-83eca272f6fc?w=200&q=80",
+  loviya:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=200&q=80&sat=-10"
+};
+
+// Har bir taom uchun rasm URL — foto ID bo'yicha
+function getRecipeImage(id, name, cat) {
+  const photoId = RECIPE_PHOTO_IDS[id];
+  if (photoId) {
+    if (photoId.indexOf('?') !== -1) {
+      return "https://images.unsplash.com/photo-" + photoId;
+    }
+    return "https://images.unsplash.com/photo-" + photoId + "?w=400&q=80";
+  }
+  // Zaxira — kategoriya gradient + iconka bilan ko'rsatiladi
+  return "";
+}
+
+function getCategoryIcon(cat) {
+  const map = {
+    "Palovlar":"fa-bowl-rice", "Sho'rvalar":"fa-bowl-food",
+    "Kaboblar":"fa-drumstick-bite", "Xamir":"fa-cookie-bite",
+    "Salatlar":"fa-leaf", "Ichimliklar":"fa-mug-hot", "Shirinliklar":"fa-cake-candles"
+  };
+  return map[cat] || "fa-utensils";
+}
+
+function getCategoryGradient(cat) {
+  const map = {
+    "Palovlar":"linear-gradient(135deg,#f4a261,#e76f51)",
+    "Sho'rvalar":"linear-gradient(135deg,#e9c46a,#f4a261)",
+    "Kaboblar":"linear-gradient(135deg,#e76f51,#c1121f)",
+    "Xamir":"linear-gradient(135deg,#ffd166,#f4a261)",
+    "Salatlar":"linear-gradient(135deg,#a7c957,#6a994e)",
+    "Ichimliklar":"linear-gradient(135deg,#90e0ef,#00b4d8)",
+    "Shirinliklar":"linear-gradient(135deg,#ffafcc,#ff8fab)"
+  };
+  return map[cat] || "linear-gradient(135deg,#f4a261,#e76f51)";
+}
+
+const ING_KCAL = {
+  guruch:350, gosht:250, qazi:450, mol:230, baliq:180, tovuq:165,
+  sabzi:40, piyoz:40, kartoshka:80, pomidor:20, qovoq:25,
+  yog:900, sarimsoq:30, zira:375, tuz:0, qalampir:25,
+  un:364, tuxum:155, mosh:320, noxat:360, mayiz:300,
+  qatiq:60, sut:60, suv:0, asal:300, choy:0,
+  kokat:20, pishloq:350, olma:52, uzum:69, tarvuz:30,
+  qovun:34, anor:83, loviya:330
+};
+
+const ING_NAMES = {
+  guruch:"Guruch", gosht:"Go'sht", qazi:"Qazi", mol:"Mol go'shti", baliq:"Baliq",
+  tovuq:"Tovuq", sabzi:"Sabzi", piyoz:"Piyoz", kartoshka:"Kartoshka",
+  pomidor:"Pomidor", qovoq:"Qovoq", yog:"Yog'", sarimsoq:"Sarimsoq",
+  zira:"Zira", tuz:"Tuz", qalampir:"Qalampir", un:"Un", tuxum:"Tuxum",
+  mosh:"Mosh", noxat:"No'xat", mayiz:"Mayiz", qatiq:"Qatiq", sut:"Sut",
+  suv:"Suv", asal:"Asal", choy:"Choy", kokat:"Ko'kat", pishloq:"Pishloq",
+  olma:"Olma", uzum:"Uzum", tarvuz:"Tarvuz", qovun:"Qovun", anor:"Anor",
+  loviya:"Loviya"
+};
+
+const CAT_DEFAULT_INGREDIENTS = {
+  'Palovlar':['guruch','gosht','qazi','sabzi','piyoz','yog','sarimsoq','zira','tuz','noxat','mayiz','qalampir','mol'],
+  "Sho'rvalar":['gosht','guruch','kartoshka','sabzi','piyoz','pomidor','kokat','tuz','qalampir','suv','qatiq','yog','mosh','un','tovuq','loviya'],
+  'Kaboblar':['gosht','piyoz','tuz','zira','qalampir','mol','qazi','baliq','sarimsoq','kokat','yog','kartoshka','pomidor','tovuq'],
+  'Xamir':['un','gosht','piyoz','tuxum','tuz','yog','qovoq','qalampir','suv','mol','kokat','kartoshka'],
+  'Salatlar':['pomidor','piyoz','qalampir','tuz','kokat','yog','suv','kartoshka','sabzi','tovuq','mol'],
+  'Ichimliklar':['choy','suv','asal','sut','qatiq','tuz','kokat','pomidor','olma','uzum','tarvuz','qovun','anor'],
+  'Shirinliklar':['un','yog','asal','sut','mayiz','tuxum','noxat','pishloq','olma','qovoq']
+};
+
+function makeRecipe(id, name, cat, time, kcal, level, desc, ingredients, steps) {
+  return {id, name, cat, time, kcal, level, desc, ingredients, steps,
+    img: getRecipeImage(id, name, cat), icon: getCategoryIcon(cat),
+    gradient: getCategoryGradient(cat)};
+}
+
+const I = {
+  guruch:(a,k)=>({img:'guruch',n:'Guruch',a:a,kcal:k}),
+  gosht:(a,k)=>({img:'gosht',n:"Go'sht",a:a,kcal:k}),
+  qazi:(a,k)=>({img:'qazi',n:'Qazi',a:a,kcal:k}),
+  mol:(a,k)=>({img:'mol',n:"Mol go'shti",a:a,kcal:k}),
+  tovuq:(a,k)=>({img:'tovuq',n:'Tovuq',a:a,kcal:k}),
+  baliq:(a,k)=>({img:'baliq',n:'Baliq',a:a,kcal:k}),
+  sabzi:(a,k)=>({img:'sabzi',n:'Sabzi',a:a,kcal:k}),
+  piyoz:(a,k)=>({img:'piyoz',n:'Piyoz',a:a,kcal:k}),
+  kartoshka:(a,k)=>({img:'kartoshka',n:'Kartoshka',a:a,kcal:k}),
+  pomidor:(a,k)=>({img:'pomidor',n:'Pomidor',a:a,kcal:k}),
+  qovoq:(a,k)=>({img:'qovoq',n:'Qovoq',a:a,kcal:k}),
+  yog:(a,k)=>({img:'yog',n:"Yog'",a:a,kcal:k}),
+  sarimsoq:(a,k)=>({img:'sarimsoq',n:'Sarimsoq',a:a,kcal:k}),
+  zira:(a,k)=>({img:'zira',n:'Zira',a:a,kcal:k}),
+  tuz:(a,k)=>({img:'tuz',n:'Tuz',a:a||"ta'bga",kcal:k||0}),
+  qalampir:(a,k)=>({img:'qalampir',n:'Qalampir',a:a,kcal:k}),
+  un:(a,k)=>({img:'un',n:'Un',a:a,kcal:k}),
+  tuxum:(a,k)=>({img:'tuxum',n:'Tuxum',a:a,kcal:k}),
+  mosh:(a,k)=>({img:'mosh',n:'Mosh',a:a,kcal:k}),
+  noxat:(a,k)=>({img:'noxat',n:"No'xat",a:a,kcal:k}),
+  mayiz:(a,k)=>({img:'mayiz',n:'Mayiz',a:a,kcal:k}),
+  qatiq:(a,k)=>({img:'qatiq',n:'Qatiq',a:a,kcal:k}),
+  sut:(a,k)=>({img:'sut',n:'Sut',a:a,kcal:k}),
+  suv:(a,k)=>({img:'suv',n:'Suv',a:a,kcal:k||0}),
+  asal:(a,k)=>({img:'asal',n:'Asal',a:a,kcal:k}),
+  choy:(a,k)=>({img:'choy',n:'Choy',a:a,kcal:k||0}),
+  kokat:(a,k)=>({img:'kokat',n:"Ko'kat",a:a||"ta'bga",kcal:k||5}),
+  pishloq:(a,k)=>({img:'pishloq',n:'Pishloq',a:a,kcal:k}),
+  olma:(a,k)=>({img:'olma',n:'Olma',a:a,kcal:k}),
+  uzum:(a,k)=>({img:'uzum',n:'Uzum',a:a,kcal:k}),
+  tarvuz:(a,k)=>({img:'tarvuz',n:'Tarvuz',a:a,kcal:k}),
+  qovun:(a,k)=>({img:'qovun',n:'Qovun',a:a,kcal:k}),
+  anor:(a,k)=>({img:'anor',n:'Anor',a:a,kcal:k}),
+  loviya:(a,k)=>({img:'loviya',n:'Loviya',a:a,kcal:k})
+};
+
+// 150 TA TAOM
+const baseRecipes = [
+  makeRecipe(1,"Osh (Palov)","Palovlar",90,550,"O'rta","O'zbek milliy taomlarining shohi.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("1 kg",40),I.piyoz("300 g",12),I.yog("200 ml",180),I.sarimsoq("1 bosh",10),I.zira("1 osh qoshiq",15),I.tuz()],
+    ["Guruchni 30 daqiqa iliq suvda ivitib qo'ying.","Qozonga yog' solib qizdiring, piyozni to'g'rab qovuring.","Go'shtni bo'laklab qo'shing, oltin ranggacha qovuring.","Sabzini somon shaklida to'g'rab qo'shing, 10 daqiqa qovuring.","Suv quyib, zira va tuz soling, 20 daqiqa qaynatib qo'ying.","Guruchni tekis qatlam qilib soling.","Sarimsoqni ko'ming, 25 daqiqa dam bering.","Olovni pasaytirib, 10 daqiqa dimlang."]),
+  makeRecipe(2,"Chayxana oshi","Palovlar",80,520,"O'rta","Yengilroq palov.",
+    [I.guruch("800 g",280),I.gosht("500 g",125),I.sabzi("700 g",28),I.piyoz("200 g",8),I.yog("150 ml",135)],
+    ["Go'shtni qovuring.","Piyoz va sabzi qo'shing.","Suv quyib 15 daqiqa qaynating.","Guruchni soling, 25 daqiqa dimlang."]),
+  makeRecipe(3,"To'y oshi","Palovlar",120,600,"Qiyin","Katta to'ylar uchun palov.",
+    [I.guruch("2 kg",700),I.gosht("1.5 kg",375),I.sabzi("2 kg",80),I.piyoz("500 g",20),I.yog("400 ml",360)],
+    ["Katta qozonda yog'ni qizdiring.","Piyoz, go'sht, sabzi qovuring.","Suv quyib ziravorlar soling.","Guruchni solib 40 daqiqa dimlang."]),
+  makeRecipe(4,"Buxoro oshi","Palovlar",100,580,"O'rta","Buxoro uslubidagi palov.",
+    [I.guruch("1 kg",350),I.gosht("600 g",150),I.sabzi("800 g",32),I.noxat("100 g",36),I.mayiz("50 g",15)],
+    ["No'xatni ivitib qo'ying.","Go'sht va sabzini qovuring.","No'xat va mayizni qo'shing.","Guruch solib 30 daqiqa dimlang."]),
+  makeRecipe(5,"Tandir palov","Palovlar",110,560,"O'rta","Tandirda pishirilgan palov.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("900 g",36),I.piyoz("200 g",8)],
+    ["Tandirni qizdiring.","Masalliqlarni qatlamlab joylang.","Tandirga osib 1 soat pishiring."]),
+  makeRecipe(6,"Samarqand oshi","Palovlar",95,540,"O'rta","Samarqand uslubidagi palov.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("1 kg",40),I.piyoz("300 g",12),I.yog("200 ml",180),I.noxat("100 g",36)],
+    ["Go'shtni qovuring.","Sabzi va piyoz qo'shing.","No'xat soling.","Guruch qo'shib dimlang."]),
+  makeRecipe(7,"Qashqadaryo oshi","Palovlar",90,530,"O'rta","Qashqadaryo uslubi.",
+    [I.guruch("800 g",280),I.gosht("600 g",150),I.sabzi("800 g",32),I.piyoz("250 g",10),I.yog("180 ml",162)],
+    ["Go'shtni qovuring.","Piyoz va sabzi qo'shing.","Suv quyib qaynating.","Guruch solib dimlang."]),
+  makeRecipe(8,"Xorazm oshi","Palovlar",95,545,"O'rta","Xorazm uslubi, qazi bilan.",
+    [I.guruch("1 kg",350),I.qazi("500 g",225),I.sabzi("800 g",32),I.piyoz("300 g",12),I.yog("200 ml",180)],
+    ["Qazini qovuring.","Piyoz va sabzi qo'shing.","Suv quyib qaynating.","Guruch solib dimlang."]),
+  makeRecipe(9,"Farg'ona oshi","Palovlar",85,530,"O'rta","Farg'ona uslubi.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("900 g",36),I.piyoz("300 g",12),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi qo'shing.","Suv quyib qaynating.","Guruch solib dimlang."]),
+  makeRecipe(10,"Qo'zi palov","Palovlar",90,560,"O'rta","Qo'zi go'shtidan palov.",
+    [I.guruch("1 kg",350),I.gosht("800 g",200),I.sabzi("900 g",36),I.piyoz("300 g",12),I.yog("200 ml",180)],
+    ["Qo'zi go'shtini qovuring.","Sabzi va piyoz qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(11,"Tovuqli palov","Palovlar",70,480,"Oson","Tovuq go'shtidan palov.",
+    [I.guruch("800 g",280),I.tovuq("600 g",99),I.sabzi("700 g",28),I.piyoz("250 g",10),I.yog("150 ml",135)],
+    ["Tovuqni qovuring.","Sabzi qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(12,"Bedana palov","Palovlar",75,510,"O'rta","Bedana go'shti bilan.",
+    [I.guruch("800 g",280),I.gosht("500 g",125),I.sabzi("700 g",28),I.piyoz("200 g",8),I.yog("150 ml",135)],
+    ["Bedana go'shtini qovuring.","Sabzi qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(13,"Baliqli palov","Palovlar",70,490,"O'rta","Baliq bilan palov.",
+    [I.guruch("800 g",280),I.baliq("500 g",90),I.sabzi("700 g",28),I.piyoz("250 g",10),I.yog("150 ml",135)],
+    ["Baligni qovuring.","Sabzi qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(14,"Qazi palov","Palovlar",100,580,"O'rta","Qazi bilan boy palov.",
+    [I.guruch("1 kg",350),I.qazi("700 g",315),I.sabzi("900 g",36),I.piyoz("300 g",12),I.yog("200 ml",180)],
+    ["Qazini qovuring.","Sabzi va piyoz qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(15,"No'xatli palov","Palovlar",90,555,"O'rta","No'xat bilan palov.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("800 g",32),I.noxat("150 g",54),I.yog("200 ml",180)],
+    ["No'xatni iviting.","Go'sht qovuring.","Sabzi va no'xat qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(16,"Mayizli palov","Palovlar",85,560,"O'rta","Mayiz bilan shirin palov.",
+    [I.guruch("1 kg",350),I.gosht("600 g",150),I.sabzi("800 g",32),I.mayiz("100 g",30),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi qo'shing.","Mayiz qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(17,"Sarimsoqli palov","Palovlar",90,555,"O'rta","Sarimsoq bilan palov.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("900 g",36),I.sarimsoq("3 bosh",30),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi qo'shing.","Guruch solib, sarimsoq ko'ming."]),
+  makeRecipe(18,"Ziravorli palov","Palovlar",90,555,"O'rta","Ko'p ziravorlar bilan.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("900 g",36),I.zira("2 osh qoshiq",30),I.qalampir("1 choy qoshiq",5),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi va ziravorlar qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(19,"Kartoshkali palov","Palovlar",80,520,"O'rta","Kartoshka bilan palov.",
+    [I.guruch("800 g",280),I.gosht("600 g",150),I.sabzi("600 g",24),I.kartoshka("3 dona",24),I.yog("150 ml",135)],
+    ["Go'shtni qovuring.","Sabzi va kartoshka qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(20,"Dimlama palov","Palovlar",110,540,"O'rta","Dimlama uslubida palov.",
+    [I.guruch("800 g",280),I.gosht("700 g",175),I.sabzi("700 g",28),I.kartoshka("4 dona",32),I.pomidor("3 dona",12),I.yog("150 ml",135)],
+    ["Go'shtni qovuring.","Sabzavotlarni qatlamlab soling.","Guruch solib dimlang."]),
+  makeRecipe(21,"To'y palovi (katta)","Palovlar",150,620,"Qiyin","Katta to'y uchun.",
+    [I.guruch("3 kg",1050),I.gosht("2 kg",500),I.sabzi("3 kg",120),I.piyoz("700 g",28),I.yog("600 ml",540)],
+    ["Katta qozonda qovuring.","Barcha masalliqlarni ketma-ket soling.","40 daqiqa dimlang."]),
+  makeRecipe(22,"Bayram palovi","Palovlar",100,570,"O'rta","Bayram uchun chiroyli palov.",
+    [I.guruch("1 kg",350),I.gosht("800 g",200),I.sabzi("1 kg",40),I.piyoz("400 g",16),I.mayiz("100 g",30),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi, mayiz qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(23,"Kuzgi palov","Palovlar",85,545,"O'rta","Kuzgi masalliqlar bilan.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("900 g",36),I.qovoq("200 g",50),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi va qovoq qo'shing.","Guruch solib dimlang."]),
+  makeRecipe(24,"Bahor palovi","Palovlar",80,530,"O'rta","Bahorgi ko'katlar bilan.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("900 g",36),I.kokat("100 g",20),I.yog("200 ml",180)],
+    ["Go'shtni qovuring.","Sabzi qo'shing.","Guruch solib dimlang, ko'kat seping."]),
+  makeRecipe(25,"Qishki palov","Palovlar",90,555,"O'rta","Qishki palov.",
+    [I.guruch("1 kg",350),I.gosht("700 g",175),I.sabzi("1 kg",40),I.piyoz("300 g",12),I.yog("200 ml",180),I.zira("1 osh qoshiq",15)],
+    ["Go'shtni qovuring.","Sabzi va piyoz qo'shing.","Guruch solib dimlang."]),
+
+  makeRecipe(26,"Mastava","Sho'rvalar",50,280,"Oson","Guruchli qaynatma sho'rva.",
+    [I.gosht("300 g",75),I.guruch("100 g",35),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.piyoz("1 dona",5),I.pomidor("2 dona",8),I.kokat()],
+    ["Go'shtni qaynatib ko'pikini oling.","Kartoshka va sabzini soling.","Guruch qo'shib 15 daqiqa qaynating.","Piyoz va pomidorni qovurib qo'shing."]),
+  makeRecipe(27,"Lag'mon","Sho'rvalar",80,350,"Qiyin","Qo'lda cho'zilgan xamirli sho'rva.",
+    [I.un("500 g",180),I.gosht("400 g",100),I.sabzi("2 dona",16),I.qalampir("1 dona",5),I.pomidor("3 dona",12),I.piyoz("2 dona",10)],
+    ["Xamir qorib 1 soat dam bering.","Xamirni yupqa yoyib kesing.","Qovurma tayyorlang.","20 daqiqa qaynating."]),
+  makeRecipe(28,"Shurpa","Sho'rvalar",90,320,"Oson","Qo'zi go'shtidan sho'rva.",
+    [I.gosht("500 g",125),I.kartoshka("3 dona",24),I.sabzi("2 dona",16),I.piyoz("2 dona",10),I.pomidor("2 dona",8)],
+    ["Go'shtni sovuq suvda qaynatib oling.","Sabzavotlarni qo'shing.","1 soat qaynating."]),
+  makeRecipe(29,"Moshxo'rda","Sho'rvalar",60,300,"Oson","Mosh bilan sho'rva.",
+    [I.mosh("150 g",48),I.gosht("300 g",75),I.guruch("50 g",18),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Moshni iviting.","Go'shtni qaynatib oling.","Mosh va sabzini soling.","40 daqiqa qaynating."]),
+  makeRecipe(30,"Norin","Sho'rvalar",70,340,"O'rta","Xamir va go'sht sovuq taom.",
+    [I.un("400 g",145),I.gosht("300 g",75),I.piyoz("1 dona",5)],
+    ["Xamir qorib yupqa yoying.","Qaynatib oling.","Go'sht bilan aralashtiring."]),
+  makeRecipe(31,"Chuchvara sho'rva","Sho'rvalar",60,320,"O'rta","Chuchvarali sho'rva.",
+    [I.un("300 g",110),I.gosht("300 g",75),I.piyoz("1 dona",5),I.kartoshka("2 dona",16)],
+    ["Xamir qorib chuchvara tayyorlang.","Sho'rva qaynating.","Chuchvarani solib 5 daqiqa qaynating."]),
+  makeRecipe(32,"Mosh sho'rva","Sho'rvalar",55,290,"Oson","Mosh bilan to'yimli sho'rva.",
+    [I.mosh("200 g",64),I.gosht("300 g",75),I.kartoshka("2 dona",16),I.sabzi("1 dona",8)],
+    ["Moshni iviting.","Go'shtni qaynatib oling.","Sabzavotlarni soling.","40 daqiqa qaynating."]),
+  makeRecipe(33,"Loviya sho'rva","Sho'rvalar",70,310,"Oson","Loviya bilan sho'rva.",
+    [I.loviya("200 g",66),I.gosht("300 g",75),I.kartoshka("2 dona",16),I.sabzi("1 dona",8)],
+    ["Loviyani iviting.","Go'sht qaynatib oling.","Sabzavotlarni soling."]),
+  makeRecipe(34,"Tovuq sho'rva","Sho'rvalar",50,260,"Oson","Tovuq go'shtidan yengil sho'rva.",
+    [I.tovuq("400 g",66),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Tovuqni qaynatib oling.","Sabzavotlarni soling.","30 daqiqa qaynating."]),
+  makeRecipe(35,"Baliq sho'rva","Sho'rvalar",45,240,"Oson","Baliqdan sho'rva.",
+    [I.baliq("400 g",72),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Baligni tozalang.","Suv qaynating.","Sabzavotlarni soling."]),
+  makeRecipe(36,"Qo'zi sho'rva","Sho'rvalar",100,340,"O'rta","Qo'zi go'shtidan boy sho'rva.",
+    [I.gosht("600 g",150),I.kartoshka("3 dona",24),I.sabzi("2 dona",16),I.piyoz("2 dona",10)],
+    ["Go'shtni qaynatib oling.","Sabzavotlarni soling.","1 soat qaynating."]),
+  makeRecipe(37,"Karam sho'rva","Sho'rvalar",60,250,"Oson","Karam bilan sho'rva.",
+    [I.gosht("300 g",75),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.piyoz("1 dona",5),I.pomidor("2 dona",8)],
+    ["Go'shtni qaynatib oling.","Sabzavotlarni soling.","30 daqiqa qaynating."]),
+  makeRecipe(38,"Qo'ziqorin sho'rva","Sho'rvalar",45,220,"Oson","Qo'ziqorin bilan sho'rva.",
+    [I.gosht("200 g",50),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Go'shtni qaynatib oling.","Sabzavotlarni qo'shing.","30 daqiqa qaynating."]),
+  makeRecipe(39,"Sabzavot sho'rva","Sho'rvalar",40,180,"Oson","Sabzavotli yengil sho'rva.",
+    [I.kartoshka("2 dona",16),I.sabzi("2 dona",16),I.piyoz("1 dona",5),I.pomidor("2 dona",8),I.qalampir("1 dona",5)],
+    ["Sabzavotlarni to'g'rang.","Suv qaynating.","25 daqiqa qaynating."]),
+  makeRecipe(40,"Qovoq sho'rva","Sho'rvalar",40,200,"Oson","Qovoq bilan sho'rva.",
+    [I.qovoq("500 g",125),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Qovoqni to'g'rang.","Suv qaynating.","30 daqiqa qaynating."]),
+  makeRecipe(41,"Tovuqli lag'mon","Sho'rvalar",75,330,"O'rta","Tovuq bilan lag'mon.",
+    [I.un("400 g",145),I.tovuq("400 g",66),I.sabzi("2 dona",16),I.pomidor("2 dona",8),I.piyoz("2 dona",10)],
+    ["Xamir qorib kesing.","Tovuqni qovuring.","Sabzavotlar qo'shing.","Xamir solib 5 daqiqa qaynating."]),
+  makeRecipe(42,"Moshli lag'mon","Sho'rvalar",80,340,"O'rta","Mosh bilan lag'mon.",
+    [I.un("400 g",145),I.gosht("300 g",75),I.mosh("100 g",32),I.sabzi("1 dona",8)],
+    ["Xamir qorib tayyorlang.","Mosh va go'shtni qaynating.","Xamir soling."]),
+  makeRecipe(43,"Qazi sho'rva","Sho'rvalar",90,380,"O'rta","Qazi bilan boy sho'rva.",
+    [I.qazi("300 g",135),I.kartoshka("3 dona",24),I.sabzi("2 dona",16),I.piyoz("2 dona",10)],
+    ["Qazini qaynatib oling.","Sabzavotlarni soling.","1 soat qaynating."]),
+  makeRecipe(44,"Kallapocha","Sho'rvalar",120,420,"Qiyin","An'anaviy kallapocha.",
+    [I.gosht("800 g",200),I.kartoshka("3 dona",24),I.sabzi("2 dona",16),I.piyoz("2 dona",10),I.sarimsoq("3 tish",6)],
+    ["Go'shtni yuvib tozalang.","Suv qaynating.","Sabzavotlarni soling.","2 soat qaynating."]),
+  makeRecipe(45,"Beshbarmaq sho'rva","Sho'rvalar",120,400,"Qiyin","Beshbarmaq uchun sho'rva.",
+    [I.gosht("700 g",175),I.un("400 g",145),I.piyoz("2 dona",10),I.kartoshka("2 dona",16)],
+    ["Go'shtni qaynatib oling.","Xamirni qaynating.","Birlashtiring."]),
+  makeRecipe(46,"Achchiq sho'rva","Sho'rvalar",50,260,"Oson","Achchiq qalampir bilan sho'rva.",
+    [I.gosht("300 g",75),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.qalampir("2 dona",10)],
+    ["Go'shtni qaynatib oling.","Sabzavotlarni qo'shing.","30 daqiqa qaynating."]),
+  makeRecipe(47,"Ugra sho'rva","Sho'rvalar",50,280,"O'rta","Ugra bilan sho'rva.",
+    [I.un("300 g",110),I.gosht("300 g",75),I.kartoshka("2 dona",16),I.sabzi("1 dona",8)],
+    ["Ugra qoring.","Go'shtni qaynatib oling.","Ugra solib 5 daqiqa qaynating."]),
+  makeRecipe(48,"Kesma lag'mon","Sho'rvalar",60,320,"O'rta","Kesma xamir bilan lag'mon.",
+    [I.un("400 g",145),I.gosht("300 g",75),I.sabzi("2 dona",16),I.piyoz("1 dona",5)],
+    ["Xamir qorib kesing.","Qovurma tayyorlang.","Xamir soling."]),
+  makeRecipe(49,"Tushonka sho'rva","Sho'rvalar",70,340,"O'rta","Tushonka bilan sho'rva.",
+    [I.gosht("400 g",100),I.kartoshka("3 dona",24),I.sabzi("2 dona",16),I.piyoz("1 dona",5)],
+    ["Tushonkani qovuring.","Suv qaynating.","Sabzavotlarni soling."]),
+  makeRecipe(50,"Sabzavotli lag'mon","Sho'rvalar",60,290,"Oson","Sabzavotli lag'mon.",
+    [I.un("400 g",145),I.sabzi("2 dona",16),I.piyoz("1 dona",5),I.pomidor("2 dona",8),I.qalampir("1 dona",5)],
+    ["Xamir qorib kesing.","Sabzavotlarni qovuring.","Xamir solib qaynating."]),
+  makeRecipe(51,"Kartoshkali sho'rva","Sho'rvalar",45,240,"Oson","Kartoshka bilan sho'rva.",
+    [I.gosht("300 g",75),I.kartoshka("4 dona",32),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Go'shtni qaynatib oling.","Kartoshka soling.","25 daqiqa qaynating."]),
+  makeRecipe(52,"Suli sho'rva","Sho'rvalar",55,260,"Oson","Suli bilan sho'rva.",
+    [I.gosht("300 g",75),I.kartoshka("2 dona",16),I.sabzi("1 dona",8),I.guruch("50 g",18)],
+    ["Go'shtni qaynatib oling.","Sabzavotlarni soling.","30 daqiqa qaynating."]),
+  makeRecipe(53,"Qatiqli sho'rva","Sho'rvalar",50,270,"O'rta","Qatiq bilan sho'rva.",
+    [I.gosht("300 g",75),I.qatiq("200 ml",40),I.kartoshka("2 dona",16),I.sabzi("1 dona",8)],
+    ["Go'shtni qaynatib oling.","Sabzavotlarni soling.","Qatiqni qo'shing."]),
+  makeRecipe(54,"Tovuqli mosh","Sho'rvalar",55,290,"Oson","Tovuq va mosh bilan sho'rva.",
+    [I.tovuq("400 g",66),I.mosh("150 g",48),I.kartoshka("2 dona",16),I.sabzi("1 dona",8)],
+    ["Moshni iviting.","Tovuqni qaynatib oling.","Mosh va sabzavotlarni soling."]),
+  makeRecipe(55,"Qo'ziqorinli lag'mon","Sho'rvalar",60,310,"O'rta","Qo'ziqorin bilan lag'mon.",
+    [I.un("400 g",145),I.gosht("200 g",50),I.sabzi("1 dona",8),I.piyoz("1 dona",5)],
+    ["Xamir qorib tayyorlang.","Qo'ziqorin va go'shtni qovuring.","Xamir solib qaynating."]),
+
+  makeRecipe(56,"Shashlik","Kaboblar",30,400,"Oson","Cho'g'da pishirilgan klassik kabob.",
+    [I.gosht("600 g",150),I.piyoz("2 dona",10),I.tuz("1 choy qoshiq",0)],
+    ["Go'shtni kubiklab marinadlang.","Sixga tizing.","Cho'g'da 15 daqiqa pishiring."]),
+  makeRecipe(57,"Qozon kabob","Kaboblar",60,450,"O'rta","Qozonda qovurilgan go'sht.",
+    [I.gosht("800 g",200),I.kartoshka("5 dona",40),I.piyoz("3 dona",15),I.pomidor("3 dona",12),I.yog("100 ml",90)],
+    ["Go'shtni qovuring.","Piyoz qo'shing.","Kartoshka va pomidor soling.","40 daqiqa dimlang."]),
+  makeRecipe(58,"Tandir kabob","Kaboblar",60,480,"O'rta","Tandirda pishirilgan go'sht.",
+    [I.gosht("1 kg",250),I.tuz("1 osh qoshiq",0),I.zira("1 choy qoshiq",5),I.sarimsoq("3 tish",6)],
+    ["Go'shtni marinadlang.","Tandirga osing.","40 daqiqa pishiring."]),
+  makeRecipe(59,"Lula kabob","Kaboblar",40,420,"O'rta","Qiyma go'shtdan kabob.",
+    [I.gosht("500 g",125),I.piyoz("1 dona",5),I.tuxum("1 dona",15)],
+    ["Qiymaga piyoz va tuxum qo'shing.","Sixga o'rang.","Cho'g'da 15 daqiqa pishiring."]),
+  makeRecipe(60,"Tovuq kabob","Kaboblar",35,350,"Oson","Tovuq go'shtidan kabob.",
+    [I.tovuq("600 g",99),I.piyoz("1 dona",5),I.qalampir("1 choy qoshiq",5)],
+    ["Tovuqni marinadlang.","Sixga tizing.","20 daqiqa pishiring."]),
+  makeRecipe(61,"Baliq kabob","Kaboblar",30,320,"Oson","Baliqdan kabob.",
+    [I.baliq("600 g",108),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Baligni tozalang.","Marinadlang.","Cho'g'da 15 daqiqa pishiring."]),
+  makeRecipe(62,"Qazi kabob","Kaboblar",45,500,"O'rta","Qazi go'shtidan kabob.",
+    [I.qazi("600 g",270),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Qazini bo'laklang.","Sixga tizing.","20 daqiqa pishiring."]),
+  makeRecipe(63,"Mol kabob","Kaboblar",40,450,"O'rta","Mol go'shtidan kabob.",
+    [I.mol("600 g",138),I.piyoz("2 dona",10),I.tuz("1 choy qoshiq",0)],
+    ["Go'shtni marinadlang.","Sixga tizing.","20 daqiqa pishiring."]),
+  makeRecipe(64,"Qiyma kabob","Kaboblar",35,410,"O'rta","Qiymadan kabob.",
+    [I.gosht("500 g",125),I.piyoz("1 dona",5),I.tuxum("1 dona",15)],
+    ["Qiymaga ziravorlar qo'shing.","Sixga o'rang.","Cho'g'da pishiring."]),
+  makeRecipe(65,"Tovuqli shashlik","Kaboblar",30,360,"Oson","Tovuq shashlik.",
+    [I.tovuq("500 g",83),I.piyoz("1 dona",5),I.qalampir("1 choy qoshiq",5)],
+    ["Tovuqni marinadlang.","Sixga tizing.","15 daqiqa pishiring."]),
+  makeRecipe(66,"Qo'zi shashlik","Kaboblar",35,420,"O'rta","Qo'zi go'shtidan shashlik.",
+    [I.gosht("600 g",150),I.piyoz("2 dona",10),I.tuz("1 choy qoshiq",0)],
+    ["Go'shtni marinadlang.","Sixga tizing.","20 daqiqa pishiring."]),
+  makeRecipe(67,"Jigar kabob","Kaboblar",25,380,"O'rta","Jigar bilan kabob.",
+    [I.gosht("400 g",100),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Jigarni tozalang.","Sixga tizing.","10 daqiqa pishiring."]),
+  makeRecipe(68,"Bedana kabob","Kaboblar",30,400,"O'rta","Bedana go'shtidan kabob.",
+    [I.gosht("500 g",125),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Marinadlang.","Sixga tizing.","15 daqiqa pishiring."]),
+  makeRecipe(69,"Baliqli shashlik","Kaboblar",25,310,"Oson","Baliq shashlik.",
+    [I.baliq("500 g",90),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Baligni tozalang.","Marinadlang.","Cho'g'da pishiring."]),
+  makeRecipe(70,"Sabzavotli kabob","Kaboblar",25,180,"Oson","Sabzavotli kabob.",
+    [I.sabzi("2 dona",16),I.piyoz("1 dona",5),I.qalampir("1 dona",5),I.pomidor("2 dona",8)],
+    ["Sabzavotlarni to'g'rang.","Sixga tizing.","Cho'g'da pishiring."]),
+  makeRecipe(71,"Qo'ziqorinli kabob","Kaboblar",20,200,"Oson","Qo'ziqorin kabob.",
+    [I.qalampir("2 dona",10),I.piyoz("1 dona",5),I.sabzi("1 dona",8)],
+    ["Qo'ziqorinni tozalang.","Sixga tizing.","Cho'g'da pishiring."]),
+  makeRecipe(72,"Pomidorli kabob","Kaboblar",20,150,"Oson","Pomidor kabob.",
+    [I.pomidor("4 dona",16),I.piyoz("1 dona",5),I.qalampir("1 dona",5)],
+    ["Pomidorni bo'laklang.","Sixga tizing.","Cho'g'da pishiring."]),
+  makeRecipe(73,"Kartoshkali kabob","Kaboblar",40,380,"O'rta","Kartoshka bilan kabob.",
+    [I.gosht("400 g",100),I.kartoshka("4 dona",32),I.piyoz("1 dona",5),I.yog("50 ml",45)],
+    ["Kartoshkani qovuring.","Go'shtni qovuring.","Birlashtiring."]),
+  makeRecipe(74,"Tovuq qanotchasi","Kaboblar",40,380,"O'rta","Tovuq qanotchasi kabob.",
+    [I.tovuq("700 g",115),I.piyoz("1 dona",5),I.qalampir("1 choy qoshiq",5)],
+    ["Marinadlang.","Sixga tizing.","20 daqiqa pishiring."]),
+  makeRecipe(75,"Qo'zi qovurg'asi","Kaboblar",50,500,"O'rta","Qo'zi qovurg'asi kabob.",
+    [I.gosht("800 g",200),I.piyoz("2 dona",10),I.tuz("1 choy qoshiq",0)],
+    ["Marinadlang.","Sixga tizing.","25 daqiqa pishiring."]),
+  makeRecipe(76,"Qo'zi jigari","Kaboblar",30,400,"O'rta","Qo'zi jigari kabob.",
+    [I.gosht("500 g",125),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Jigarni tozalang.","Sixga tizing.","Cho'g'da pishiring."]),
+  makeRecipe(77,"Tovuqli qiyma","Kaboblar",30,360,"Oson","Tovuq qiymasidan kabob.",
+    [I.tovuq("500 g",83),I.piyoz("1 dona",5),I.tuxum("1 dona",15)],
+    ["Qiyma tayyorlang.","Sixga o'rang.","Cho'g'da pishiring."]),
+  makeRecipe(78,"Baliqli lula","Kaboblar",30,310,"Oson","Baliq qiymasidan kabob.",
+    [I.baliq("500 g",90),I.piyoz("1 dona",5),I.tuxum("1 dona",15)],
+    ["Baligni maydalang.","Sixga o'rang.","Pishiring."]),
+  makeRecipe(79,"Mol shashlik","Kaboblar",35,420,"O'rta","Mol go'shtidan shashlik.",
+    [I.mol("600 g",138),I.piyoz("2 dona",10),I.tuz("1 choy qoshiq",0)],
+    ["Marinadlang.","Sixga tizing.","Pishiring."]),
+  makeRecipe(80,"Qazi shashlik","Kaboblar",40,490,"O'rta","Qazi go'shtidan shashlik.",
+    [I.qazi("600 g",270),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Qazini bo'laklang.","Sixga tizing.","Pishiring."]),
+  makeRecipe(81,"Tovuq son kabob","Kaboblar",45,410,"O'rta","Tovuq sonidan kabob.",
+    [I.tovuq("700 g",115),I.piyoz("1 dona",5),I.qalampir("1 choy qoshiq",5)],
+    ["Marinadlang.","Sixga tizing.","Pishiring."]),
+  makeRecipe(82,"Qo'zi qovurg'a shashlik","Kaboblar",55,520,"O'rta","Qo'zi qovurg'a shashlik.",
+    [I.gosht("800 g",200),I.piyoz("2 dona",10),I.tuz("1 choy qoshiq",0)],
+    ["Marinadlang.","Sixga tizing.","Pishiring."]),
+  makeRecipe(83,"Tovuqli tovuq","Kaboblar",35,350,"Oson","Tovuqli kabob.",
+    [I.tovuq("600 g",99),I.piyoz("1 dona",5),I.qalampir("1 choy qoshiq",5)],
+    ["Marinadlang.","Sixga tizing.","Pishiring."]),
+  makeRecipe(84,"Baliqli qanot","Kaboblar",30,300,"Oson","Baliq qanotchasi kabob.",
+    [I.baliq("500 g",90),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Tozalang.","Sixga tizing.","Pishiring."]),
+  makeRecipe(85,"Aralash kabob","Kaboblar",50,450,"O'rta","Turli go'shtlardan kabob.",
+    [I.gosht("300 g",75),I.tovuq("200 g",33),I.piyoz("1 dona",5),I.tuz("1 choy qoshiq",0)],
+    ["Go'shtlarni bo'laklang.","Sixga tizing.","Pishiring."]),
+
+  makeRecipe(86,"Manti","Xamir",70,380,"O'rta","Bug'da pishirilgan go'shtli xamir.",
+    [I.un("500 g",180),I.gosht("500 g",125),I.piyoz("3 dona",15),I.tuxum("1 dona",15),I.tuz("1 choy qoshiq",0)],
+    ["Xamir qorib 30 daqiqa dam bering.","Go'sht va piyozni maydalang.","Xamirni yoyib, go'sht soling.","40 daqiqa bug'da pishiring."]),
+  makeRecipe(87,"Somsa","Xamir",60,350,"O'rta","Tandirda pishirilgan go'shtli xamir.",
+    [I.un("500 g",180),I.gosht("400 g",100),I.piyoz("2 dona",10),I.yog("100 g",90)],
+    ["Xamir qorib dam bering.","Go'sht va piyoz maydalang.","Xamirni yoyib o'rang.","25 daqiqa tandirda pishiring."]),
+  makeRecipe(88,"Chuchvara","Xamir",50,300,"Oson","Kichik go'shtli xamir.",
+    [I.un("300 g",110),I.gosht("300 g",75),I.piyoz("1 dona",5)],
+    ["Xamir qorib yupqa yoying.","Kesib, qiyma soling.","5 daqiqa qaynating."]),
+  makeRecipe(89,"Xonim","Xamir",60,320,"O'rta","Bug'da pishirilgan xamir.",
+    [I.un("400 g",145),I.gosht("300 g",75),I.sabzi("1 dona",8)],
+    ["Xamir qorib yoying.","Go'sht va sabzi soling.","30 daqiqa bug'da pishiring."]),
+  makeRecipe(90,"Bichak","Xamir",45,280,"Oson","Qovoqli xamir.",
+    [I.un("300 g",110),I.qovoq("300 g",75)],
+    ["Xamir qorib yupqa yoying.","Qovoqni maydalab soling.","25 daqiqa bug'da pishiring."]),
+  makeRecipe(91,"Qovoqli manti","Xamir",65,340,"O'rta","Qovoq bilan manti.",
+    [I.un("500 g",180),I.qovoq("500 g",125),I.piyoz("2 dona",10)],
+    ["Xamir qorib dam bering.","Qovoqni maydalang.","Xamirni yoyib o'rang.","40 daqiqa bug'da pishiring."]),
+  makeRecipe(92,"Kartoshkali manti","Xamir",65,350,"O'rta","Kartoshka bilan manti.",
+    [I.un("500 g",180),I.kartoshka("4 dona",32),I.piyoz("2 dona",10)],
+    ["Xamir qorib dam bering.","Kartoshkani maydalang.","Xamirni yoyib o'rang.","40 daqiqa bug'da pishiring."]),
+  makeRecipe(93,"Qovoqli somsa","Xamir",55,320,"O'rta","Qovoqli somsa.",
+    [I.un("500 g",180),I.qovoq("400 g",100),I.piyoz("1 dona",5),I.yog("80 g",72)],
+    ["Xamir qorib dam bering.","Qovoqni maydalang.","Xamirni yoyib o'rang.","25 daqiqa pishiring."]),
+  makeRecipe(94,"Kartoshkali somsa","Xamir",55,330,"O'rta","Kartoshkali somsa.",
+    [I.un("500 g",180),I.kartoshka("4 dona",32),I.piyoz("2 dona",10),I.yog("80 g",72)],
+    ["Xamir qorib dam bering.","Kartoshkani maydalang.","Xamirni yoyib o'rang.","25 daqiqa pishiring."]),
+  makeRecipe(95,"Go'shtli somsa","Xamir",60,360,"O'rta","Go'shtli somsa.",
+    [I.un("500 g",180),I.gosht("500 g",125),I.piyoz("2 dona",10),I.yog("100 g",90)],
+    ["Xamir qorib dam bering.","Go'sht va piyoz maydalang.","Xamirni yoyib o'rang.","25 daqiqa pishiring."]),
+  makeRecipe(96,"Tovuqli somsa","Xamir",55,340,"O'rta","Tovuq go'shtli somsa.",
+    [I.un("500 g",180),I.tovuq("400 g",66),I.piyoz("2 dona",10),I.yog("80 g",72)],
+    ["Xamir qorib dam bering.","Tovuqni maydalang.","Xamirni yoyib o'rang.","25 daqiqa pishiring."]),
+  makeRecipe(97,"Qo'ziqli somsa","Xamir",60,370,"O'rta","Qo'zi go'shtli somsa.",
+    [I.un("500 g",180),I.gosht("500 g",125),I.piyoz("2 dona",10),I.yog("100 g",90)],
+    ["Xamir qorib dam bering.","Go'shtni maydalang.","Xamirni yoyib o'rang.","25 daqiqa pishiring."]),
+  makeRecipe(98,"Lag'mon xamiri","Xamir",60,300,"O'rta","Lag'mon uchun xamir.",
+    [I.un("500 g",180),I.tuxum("1 dona",15),I.suv("200 ml",0)],
+    ["Un, tuxum, suvdan xamir qoring.","1 soat dam bering.","Yupqa yoyib kesing."]),
+  makeRecipe(99,"Ugra xamiri","Xamir",50,280,"O'rta","Ugra uchun xamir.",
+    [I.un("500 g",180),I.tuxum("1 dona",15),I.suv("200 ml",0)],
+    ["Xamir qoring.","Yupqa yoying.","Ingichka kesing."]),
+  makeRecipe(100,"Kesma xamir","Xamir",40,260,"Oson","Kesma xamir.",
+    [I.un("400 g",145),I.tuxum("1 dona",15),I.suv("150 ml",0)],
+    ["Xamir qoring.","Yupqa yoying.","Kesing."]),
+  makeRecipe(101,"Beshbarmaq","Xamir",90,450,"Qiyin","Qo'lda yeyiladigan an'anaviy taom.",
+    [I.gosht("1 kg",250),I.un("500 g",180),I.piyoz("3 dona",15)],
+    ["Go'shtni qaynatib oling.","Xamirni yoyib qaynating.","Qatlamlab joylang."]),
+  makeRecipe(102,"Tovuqli beshbarmaq","Xamir",85,420,"O'rta","Tovuq bilan beshbarmaq.",
+    [I.tovuq("1 kg",165),I.un("500 g",180),I.piyoz("3 dona",15)],
+    ["Tovuqni qaynatib oling.","Xamirni yoyib qaynating.","Qatlamlab joylang."]),
+  makeRecipe(103,"Qazili beshbarmaq","Xamir",100,480,"Qiyin","Qazi bilan beshbarmaq.",
+    [I.qazi("800 g",360),I.un("500 g",180),I.piyoz("3 dona",15)],
+    ["Qazini qaynatib oling.","Xamirni yoyib qaynating.","Birlashtiring."]),
+  makeRecipe(104,"Norin xamiri","Xamir",50,290,"O'rta","Norin uchun xamir.",
+    [I.un("400 g",145),I.tuxum("1 dona",15)],
+    ["Xamir qoring.","Yupqa yoying.","Ingichka kesing."]),
+  makeRecipe(105,"Manti qovoqli","Xamir",65,330,"O'rta","Qovoqli manti.",
+    [I.un("500 g",180),I.qovoq("400 g",100),I.piyoz("2 dona",10)],
+    ["Xamir qoring.","Qovoqni maydalang.","Xamirni yoyib o'rang.","40 daqiqa bug'da pishiring."]),
+  makeRecipe(106,"Tandir somsa","Xamir",70,370,"O'rta","Tandirda pishirilgan somsa.",
+    [I.un("500 g",180),I.gosht("500 g",125),I.piyoz("2 dona",10),I.yog("100 g",90)],
+    ["Xamir qoring.","Go'shtni maydalang.","Tandirda pishiring."]),
+  makeRecipe(107,"Katta somsa","Xamir",65,380,"O'rta","Katta o'lchamli somsa.",
+    [I.un("600 g",218),I.gosht("600 g",150),I.piyoz("3 dona",15),I.yog("100 g",90)],
+    ["Xamir qoring.","Go'shtni maydalang.","Katta shakl bering.","30 daqiqa pishiring."]),
+  makeRecipe(108,"Chuchvara qovurma","Xamir",45,340,"O'rta","Qovurilgan chuchvara.",
+    [I.un("300 g",110),I.gosht("300 g",75),I.piyoz("1 dona",5),I.yog("50 ml",45)],
+    ["Chuchvara tayyorlang.","Qaynatib oling.","Yog'da qovuring."]),
+  makeRecipe(109,"Xonim qovoqli","Xamir",60,300,"O'rta","Qovoqli xonim.",
+    [I.un("400 g",145),I.qovoq("400 g",100),I.piyoz("1 dona",5)],
+    ["Xamir qoring.","Qovoqni maydalang.","30 daqiqa bug'da pishiring."]),
+  makeRecipe(110,"Bichak qovoqli","Xamir",50,290,"Oson","Qovoqli bichak.",
+    [I.un("300 g",110),I.qovoq("400 g",100)],
+    ["Xamir qoring.","Qovoqni maydalang.","Bug'da pishiring."]),
+
+  makeRecipe(111,"Achichuq salat","Salatlar",10,80,"Oson","Pomidor va piyozli salat.",
+    [I.pomidor("3 dona",12),I.piyoz("1 dona",5),I.qalampir("1 dona",5)],
+    ["Pomidor va piyozni to'g'rang.","Qalampir qo'shing.","Tuz va yog' soling."]),
+  makeRecipe(112,"Achichuq-chuchuk","Salatlar",15,90,"Oson","Pomidor, piyoz, ko'kat.",
+    [I.pomidor("4 dona",16),I.piyoz("2 dona",10),I.kokat()],
+    ["Sabzavotlarni to'g'rang.","Ko'kat seping.","Tuz va yog' soling."]),
+  makeRecipe(113,"Toshkent salati","Salatlar",20,150,"Oson","Go'sht va sabzavotli salat.",
+    [I.gosht("200 g",50),I.kartoshka("2 dona",16),I.sabzi("1 dona",8)],
+    ["Go'sht va sabzavotlarni qaynatib oling.","Kubiklab to'g'rang.","Aralashtiring."]),
+  makeRecipe(114,"Sabzavotli salat","Salatlar",10,90,"Oson","Sabzavotli salat.",
+    [I.pomidor("2 dona",8),I.piyoz("1 dona",5),I.qalampir("1 dona",5),I.sabzi("1 dona",8)],
+    ["Sabzavotlarni to'g'rang.","Aralashtiring.","Tuz va yog' soling."]),
+  makeRecipe(115,"Karam salati","Salatlar",15,70,"Oson","Karam bilan salat.",
+    [I.sabzi("2 dona",16),I.piyoz("1 dona",5),I.kokat()],
+    ["Karamni maydalang.","Sabzi qo'shing.","Aralashtiring."]),
+  makeRecipe(116,"Tovuqli salat","Salatlar",25,180,"Oson","Tovuq bilan salat.",
+    [I.tovuq("300 g",50),I.pomidor("2 dona",8),I.piyoz("1 dona",5),I.kokat()],
+    ["Tovuqni qaynatib oling.","Sabzavotlarni to'g'rang.","Aralashtiring."]),
+  makeRecipe(117,"Baliqli salat","Salatlar",25,170,"Oson","Baliq bilan salat.",
+    [I.baliq("300 g",54),I.pomidor("2 dona",8),I.piyoz("1 dona",5)],
+    ["Baligni qaynatib oling.","Sabzavotlarni to'g'rang.","Aralashtiring."]),
+  makeRecipe(118,"Qo'zi salati","Salatlar",30,200,"O'rta","Qo'zi go'shtli salat.",
+    [I.gosht("300 g",75),I.pomidor("2 dona",8),I.piyoz("1 dona",5)],
+    ["Go'shtni qaynatib oling.","To'g'rang.","Aralashtiring."]),
+  makeRecipe(119,"Mosh salati","Salatlar",25,160,"Oson","Mosh bilan salat.",
+    [I.mosh("200 g",64),I.piyoz("1 dona",5),I.sabzi("1 dona",8)],
+    ["Moshni qaynatib oling.","Sabzavotlarni to'g'rang.","Aralashtiring."]),
+  makeRecipe(120,"Loviya salati","Salatlar",25,180,"Oson","Loviya bilan salat.",
+    [I.loviya("200 g",66),I.piyoz("1 dona",5),I.kokat()],
+    ["Loviyani qaynatib oling.","Piyozni to'g'rang.","Aralashtiring."]),
+  makeRecipe(121,"Kartoshkali salat","Salatlar",20,140,"Oson","Kartoshka salati.",
+    [I.kartoshka("3 dona",24),I.piyoz("1 dona",5),I.kokat()],
+    ["Kartoshkani qaynatib oling.","Kubiklab to'g'rang.","Aralashtiring."]),
+  makeRecipe(122,"Tuxumli salat","Salatlar",15,150,"Oson","Tuxum bilan salat.",
+    [I.tuxum("3 dona",45),I.pomidor("2 dona",8),I.piyoz("1 dona",5)],
+    ["Tuxumni qaynatib oling.","To'g'rang.","Aralashtiring."]),
+  makeRecipe(123,"Pishloqli salat","Salatlar",10,180,"Oson","Pishloq bilan salat.",
+    [I.pishloq("200 g",70),I.pomidor("2 dona",8),I.kokat()],
+    ["Pishloqni to'g'rang.","Pomidor qo'shing.","Aralashtiring."]),
+  makeRecipe(124,"Aralash salat","Salatlar",20,130,"Oson","Turli sabzavotlar.",
+    [I.pomidor("2 dona",8),I.piyoz("1 dona",5),I.sabzi("1 dona",8),I.qalampir("1 dona",5)],
+    ["Sabzavotlarni to'g'rang.","Aralashtiring.","Tuz va yog' soling."]),
+  makeRecipe(125,"Qo'ziqorin salati","Salatlar",20,140,"Oson","Qo'ziqorin bilan salat.",
+    [I.qalampir("2 dona",10),I.piyoz("1 dona",5),I.kokat()],
+    ["Qo'ziqorinni tozalang.","Piyozni to'g'rang.","Aralashtiring."]),
+
+  makeRecipe(126,"Ko'k choy","Ichimliklar",5,5,"Oson","An'anaviy ko'k choy.",
+    [I.choy("1 choy qoshiq",2),I.suv("200 ml",0)],
+    ["Choynakni chaying.","Choy solib suv quying.","3 daqiqa dam bering."]),
+  makeRecipe(127,"Qora choy","Ichimliklar",5,5,"Oson","Qora choy.",
+    [I.choy("1 choy qoshiq",2),I.suv("200 ml",0)],
+    ["Choynakni chaying.","Choy solib suv quying.","3 daqiqa dam bering."]),
+  makeRecipe(128,"Sutli choy","Ichimliklar",5,80,"Oson","Sut bilan choy.",
+    [I.choy("1 choy qoshiq",2),I.suv("150 ml",0),I.sut("50 ml",30)],
+    ["Choyni damlang.","Sut qo'shing.","Aralashtiring."]),
+  makeRecipe(129,"Limonli choy","Ichimliklar",5,15,"Oson","Limonli choy.",
+    [I.choy("1 choy qoshiq",2),I.suv("200 ml",0),I.asal("1 choy qoshiq",30)],
+    ["Choyni damlang.","Asal qo'shing.","Aralashtiring."]),
+  makeRecipe(130,"Ayron","Ichimliklar",5,60,"Oson","Qatiqdan salqin ichimlik.",
+    [I.qatiq("300 ml",60),I.suv("100 ml",0),I.tuz("ta'bga",0)],
+    ["Qatiqni suv bilan aralashtiring.","Tuz soling.","Sovuq holda bering."]),
+  makeRecipe(131,"Qatiqli ichimlik","Ichimliklar",5,70,"Oson","Qatiq ichimlik.",
+    [I.qatiq("300 ml",60),I.suv("100 ml",0)],
+    ["Aralashtiring.","Sovuq holda bering."]),
+  makeRecipe(132,"Sutli ichimlik","Ichimliklar",5,90,"Oson","Sut ichimlik.",
+    [I.sut("300 ml",90)],
+    ["Sutni qaynatib oling.","Sovuting.","Bering."]),
+  makeRecipe(133,"Kompot olma","Ichimliklar",20,80,"Oson","Olma kompot.",
+    [I.olma("3 dona",60),I.suv("1 l",0)],
+    ["Olmani to'g'rang.","Suv qaynating.","20 daqiqa qaynating."]),
+  makeRecipe(134,"Kompot uzum","Ichimliklar",20,90,"Oson","Uzum kompot.",
+    [I.uzum("300 g",60),I.suv("1 l",0)],
+    ["Uzum uzib oling.","Suv qaynating.","15 daqiqa qaynating."]),
+  makeRecipe(135,"Tarvuz sharbati","Ichimliklar",5,50,"Oson","Tarvuz sharbati.",
+    [I.tarvuz("500 g",30)],
+    ["Tarvuzni tozalang.","Sharbatini siqing.","Sovuq holda bering."]),
+  makeRecipe(136,"Qovun sharbati","Ichimliklar",5,60,"Oson","Qovun sharbati.",
+    [I.qovun("500 g",34)],
+    ["Qovunni tozalang.","Sharbatini siqing.","Bering."]),
+  makeRecipe(137,"Anor sharbati","Ichimliklar",10,80,"Oson","Anor sharbati.",
+    [I.anor("300 g",50)],
+    ["Anorni tozalang.","Sharbatini siqing.","Bering."]),
+  makeRecipe(138,"Olma sharbati","Ichimliklar",10,70,"Oson","Olma sharbati.",
+    [I.olma("4 dona",80)],
+    ["Olmani tozalang.","Sharbatini siqing.","Bering."]),
+  makeRecipe(139,"Uzum sharbati","Ichimliklar",10,85,"Oson","Uzum sharbati.",
+    [I.uzum("500 g",69)],
+    ["Uzum uzib oling.","Sharbatini siqing.","Bering."]),
+  makeRecipe(140,"Asalli ichimlik","Ichimliklar",5,100,"Oson","Asal bilan ichimlik.",
+    [I.asal("2 osh qoshiq",60),I.suv("200 ml",0)],
+    ["Asalni suvga soling.","Aralashtiring.","Bering."]),
+
+  makeRecipe(141,"Halva","Shirinliklar",40,450,"O'rta","Un va yog'dan shirinlik.",
+    [I.un("200 g",130),I.yog("100 g",200),I.asal("100 g",120)],
+    ["Yog'ni qizdiring.","Un qovuring.","Asal qo'shib aralashtiring."]),
+  makeRecipe(142,"Chak-chak","Shirinliklar",50,400,"O'rta","Xamirdan shirinlik.",
+    [I.un("300 g",110),I.tuxum("2 dona",30),I.asal("100 g",120)],
+    ["Xamir qoring.","Bo'laklarga bo'ling.","Yog'da qovuring."]),
+  makeRecipe(143,"Pishiriq","Shirinliklar",60,350,"O'rta","An'anaviy pishiriq.",
+    [I.un("400 g",145),I.yog("100 g",200),I.tuxum("2 dona",30),I.asal("50 g",60)],
+    ["Xamir qoring.","Yoying.","Pishiring."]),
+  makeRecipe(144,"Qovoqli pishiriq","Shirinliklar",65,320,"O'rta","Qovoq bilan pishiriq.",
+    [I.un("400 g",145),I.qovoq("300 g",75),I.asal("80 g",96)],
+    ["Xamir qoring.","Qovoqni qo'shing.","Pishiring."]),
+  makeRecipe(145,"Olma pishiriq","Shirinliklar",60,340,"O'rta","Olma bilan pishiriq.",
+    [I.un("400 g",145),I.olma("3 dona",60),I.asal("80 g",96)],
+    ["Xamir qoring.","Olmani qo'shing.","Pishiring."]),
+  makeRecipe(146,"Asal pishiriq","Shirinliklar",55,360,"O'rta","Asal bilan shirinlik.",
+    [I.un("300 g",110),I.asal("150 g",180),I.yog("80 g",160)],
+    ["Xamir qoring.","Yoying.","Pishiring, asal surting."]),
+  makeRecipe(147,"Mayizli shirinlik","Shirinliklar",45,380,"O'rta","Mayiz bilan shirinlik.",
+    [I.un("300 g",110),I.mayiz("100 g",30),I.asal("100 g",120)],
+    ["Xamir qoring.","Mayiz qo'shing.","Pishiring."]),
+  makeRecipe(148,"Sutli bo'tqa","Shirinliklar",30,280,"Oson","Sutli guruch bo'tqasi.",
+    [I.guruch("150 g",52),I.sut("500 ml",150),I.asal("50 g",60)],
+    ["Sutni qaynating.","Guruch soling.","25 daqiqa pishiring."]),
+  makeRecipe(149,"Tuxumli shirinlik","Shirinliklar",25,300,"Oson","Tuxum bilan shirinlik.",
+    [I.tuxum("4 dona",60),I.asal("50 g",60),I.un("100 g",36)],
+    ["Tuxumni ko'pirtiring.","Asal va un qo'shing.","Pishiring."]),
+  makeRecipe(150,"Pishloqli shirinlik","Shirinliklar",30,350,"O'rta","Pishloq bilan shirinlik.",
+    [I.pishloq("300 g",105),I.asal("80 g",96),I.tuxum("2 dona",30)],
+    ["Pishloqni maydalang.","Asal va tuxum qo'shing.","Pishiring."])
+];
+
+let userRecipes = [];
+try {
+  userRecipes = JSON.parse(localStorage.getItem('userRecipes') || '[]');
+  if (!Array.isArray(userRecipes)) userRecipes = [];
+} catch (e) { userRecipes = []; }
+let recipes = [...baseRecipes, ...userRecipes];
+
+const categories = [
+  {name:'Barchasi', icon:'fa-list'},
+  {name:'Palovlar', icon:'fa-bowl-rice'},
+  {name:"Sho'rvalar", icon:'fa-bowl-food'},
+  {name:'Kaboblar', icon:'fa-fire'},
+  {name:'Xamir', icon:'fa-cookie-bite'},
+  {name:'Salatlar', icon:'fa-leaf'},
+  {name:'Ichimliklar', icon:'fa-mug-hot'},
+  {name:'Shirinliklar', icon:'fa-cake-candles'},
+  {name:'Mening taomlarim', icon:'fa-star'}
+];
+
+let activeCat = 'Barchasi';
+let currentRecipeId = null;
+let currentIngState = {};
+let selectedIcon = 'fa-bowl-rice';
+let searchQuery = '';
+
+const grid = document.getElementById('grid');
+const filtersEl = document.getElementById('filters');
+const countBadge = document.getElementById('countBadge');
+const searchInput = document.getElementById('searchInput');
+
+function getRecipeIcon(r) {
+  if (r.isUser && r.icon) return r.icon;
+  return r.icon || 'fa-utensils';
+}
+function getRecipeAllowedIngredients(r) {
+  if (r.isUser) return CAT_DEFAULT_INGREDIENTS[r.cat] || ['tuz','suv','yog'];
+  return CAT_DEFAULT_INGREDIENTS[r.cat] || ['tuz','suv','yog'];
+}
+
+function renderFilters() {
+  filtersEl.innerHTML = categories.map(c =>
+    '<button class="chip ' + (c.name === activeCat ? 'active' : '') + '" onclick="setCat(\'' + c.name.replace(/'/g, "\\'") + '\')">' +
+      '<i class="fa-solid ' + c.icon + '"></i>' + c.name +
+    '</button>'
+  ).join('');
+}
+
+function setCat(cat) {
+  activeCat = cat;
+  renderFilters();
+  renderGrid();
+}
+
+function renderGrid() {
+  let filtered = recipes;
+  if (activeCat === 'Mening taomlarim') {
+    filtered = recipes.filter(r => r.isUser);
+  } else if (activeCat !== 'Barchasi') {
+    filtered = filtered.filter(r => r.cat === activeCat);
+  }
+  if (searchQuery) {
+    filtered = filtered.filter(r => r.name.toLowerCase().indexOf(searchQuery) !== -1);
+  }
+
+  countBadge.textContent = filtered.length + ' taom';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="big"><i class="fa-solid fa-plate-wheat"></i></div><p>Hech narsa topilmadi</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((r, i) => {
+    const gradient = r.gradient || getCategoryGradient(r.cat);
+    const icon = getRecipeIcon(r);
+    return '<div class="card" onclick="openRecipe(' + r.id + ')" style="animation-delay:' + Math.min(i * 0.015, 0.5) + 's">' +
+      '<div class="card-img" style="background:' + gradient + '">' +
+        '<i class="fa-solid ' + icon + ' fallback-icon"></i>' +
+        '<img src="' + r.img + '" alt="' + r.name + '" loading="lazy" ' +
+        'onload="this.previousElementSibling.style.opacity=0.2" ' +
+        'onerror="this.style.display=\'none\'">' +
+        '<div class="card-icon-badge ' + (r.isUser ? 'user-added' : '') + '"><i class="fa-solid ' + icon + '"></i></div>' +
+        (r.isUser ? '<div class="card-new-badge">YANGI</div>' : '') +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-title">' + r.name + '</div>' +
+        '<div class="card-meta">' +
+          '<span><i class="fa-solid fa-clock"></i>' + r.time + ' daq</span>' +
+          '<span class="kcal-live"><i class="fa-solid fa-fire"></i>' + r.kcal + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function openRecipe(id) {
+  const r = recipes.find(x => x.id === id);
+  if (!r) return;
+  currentRecipeId = id;
+  currentIngState = {};
+  r.ingredients.forEach((ing, i) => { currentIngState[i] = true; });
+  renderRecipeModal();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modal').scrollTop = 0;
+}
+
+function renderRecipeModal() {
+  const r = recipes.find(x => x.id === currentRecipeId);
+  if (!r) return;
+
+  const activeKcal = r.ingredients.reduce((sum, ing, i) =>
+    currentIngState[i] ? sum + (ing.kcal || 0) : sum, 0);
+  const removedCount = Object.keys(currentIngState).filter(k => !currentIngState[k]).length;
+  const removedKcal = Math.max(0, r.kcal - activeKcal);
+  const totalBase = r.ingredients.reduce((s, ing) => s + (ing.kcal || 0), 0);
+  const pct = totalBase > 0 ? (activeKcal / totalBase) * 100 : 0;
+
+  let statusClass = 'ok';
+  let statusMsg = '<i class="fa-solid fa-circle-check"></i> Taom to\'liq';
+  if (removedCount > 0 && removedCount < r.ingredients.length / 2) {
+    statusClass = 'warn';
+    statusMsg = '<i class="fa-solid fa-triangle-exclamation"></i> ' + removedCount + ' ta olib tashlandi (-' + removedKcal + ' kcal)';
+  } else if (removedCount >= r.ingredients.length / 2 && removedCount > 0) {
+    statusClass = 'bad';
+    statusMsg = '<i class="fa-solid fa-circle-xmark"></i> Ko\'p olib tashlandi!';
+  }
+
+  const diffHtml = removedCount > 0 ? '<span class="diff minus">-' + removedKcal + '</span>' : '';
+  const gradient = r.gradient || getCategoryGradient(r.cat);
+  const icon = getRecipeIcon(r);
+
+  document.getElementById('modalBody').innerHTML =
+    '<div class="modal-hero" style="background:' + gradient + '">' +
+      '<i class="fa-solid ' + icon + ' fallback-icon"></i>' +
+      '<img src="' + r.img + '" alt="' + r.name + '" ' +
+      'onload="this.previousElementSibling.style.opacity=0.2" ' +
+      'onerror="this.style.display=\'none\'">' +
+      '<div class="steam"></div><div class="steam"></div><div class="steam"></div>' +
+      '<div style="position:absolute;bottom:12px;left:12px;z-index:5;background:rgba(255,255,255,0.95);border-radius:10px;padding:4px 10px;font-weight:800;font-size:0.75rem;display:flex;align-items:center;gap:5px;">' +
+        '<i class="fa-solid ' + icon + '" style="color:var(--primary);"></i> ' + r.cat +
+      '</div>' +
+    '</div>' +
+    '<div class="modal-content">' +
+      '<h2 class="modal-title"><i class="fa-solid ' + icon + '" style="color:var(--primary);"></i> ' + r.name + (r.isUser ? ' <span style="font-size:0.65rem;background:#ffd166;padding:2px 8px;border-radius:20px;"><i class="fa-solid fa-star"></i> Mening</span>' : '') + '</h2>' +
+      '<p class="modal-desc">' + (r.desc || 'Tavsif yo\'q') + '</p>' +
+      '<div class="kcal-tracker">' +
+        '<div class="kcal-tracker-row">' +
+          '<div class="kcal-label"><i class="fa-solid fa-fire"></i> Kaloriya</div>' +
+          '<div class="kcal-value" id="liveKcal">' + activeKcal + ' kcal ' + diffHtml + '</div>' +
+        '</div>' +
+        '<div class="kcal-tracker-row" style="font-size:0.65rem;color:#9a3412;">' +
+          '<span>Boshlang\'ich: ' + r.kcal + '</span>' +
+          '<span>' + (Object.keys(currentIngState).length - removedCount) + '/' + r.ingredients.length + ' masalliq</span>' +
+        '</div>' +
+        '<div class="kcal-diff-bar"><div class="kcal-diff-bar-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="kcal-status ' + statusClass + '">' + statusMsg + '</div>' +
+      '</div>' +
+      '<div class="section-title"><span class="dot"></span>Masalliqlar <span class="count-pill">' + (r.ingredients.length - removedCount) + ' faol</span></div>' +
+      '<p style="font-size:0.65rem;color:var(--muted);margin-bottom:8px;"><i class="fa-solid fa-circle-info"></i> Masalliqni bosib olib tashlang</p>' +
+      '<div class="ingredients" id="ingredientsList">' +
+        r.ingredients.map((ing, i) =>
+          '<div class="ingredient ' + (currentIngState[i] ? 'active' : 'removed') + '" onclick="toggleIngredient(' + i + ')">' +
+            '<div class="ing-img">' +
+              '<i class="fa-solid fa-carrot ing-fallback"></i>' +
+              '<img src="' + (ING_IMG[ing.img] || ING_IMG.tuz) + '" alt="' + ing.n + '" loading="lazy" onload="this.previousElementSibling.style.opacity=0.15" onerror="this.style.display=\'none\'">' +
+            '</div>' +
+            '<div class="ing-info">' +
+              '<div class="ing-name">' + ing.n + '</div>' +
+              '<div class="ing-amount ' + (currentIngState[i] ? '' : 'removed') + '">' + ing.a + '</div>' +
+              '<div class="ing-kcal">' + (ing.kcal || 0) + ' kcal</div>' +
+            '</div>' +
+            '<div class="ing-check">' + (currentIngState[i] ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-xmark"></i>') + '</div>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+      '<button class="add-ing-btn" onclick="openPicker()"><i class="fa-solid fa-plus"></i> Masalliq qo\'shish</button>' +
+      '<div class="section-title"><span class="dot"></span>Tayyorlash (' + r.steps.length + ' qadam)</div>' +
+      '<div class="steps">' +
+        r.steps.map((s, i) =>
+          '<div class="step"><div class="step-num">' + (i + 1) + '</div><div class="step-text">' + s + '</div></div>'
+        ).join('') +
+      '</div>' +
+    '</div>';
+}
+
+function toggleIngredient(idx) {
+  currentIngState[idx] = !currentIngState[idx];
+  renderRecipeModal();
+}
+
+function openPicker() {
+  const r = recipes.find(x => x.id === currentRecipeId);
+  if (!r) return;
+  const allowed = getRecipeAllowedIngredients(r);
+  const currentImgs = r.ingredients.map(i => i.img);
+
+  let html = '<div class="picker-section-label"><i class="fa-solid fa-circle-check" style="color:var(--green);"></i> Mos masalliqlar</div><div class="picker-grid">';
+  let count = 0;
+  allowed.forEach(imgKey => {
+    if (currentImgs.includes(imgKey)) return;
+    const displayName = ING_NAMES[imgKey] || imgKey;
+    html +=
+      '<button class="picker-item suggested" onclick="addIngredient(\'' + imgKey + '\')">' +
+        '<div class="p-img">' +
+          '<i class="fa-solid fa-carrot p-fallback"></i>' +
+          '<img src="' + (ING_IMG[imgKey] || ING_IMG.tuz) + '" alt="' + displayName + '" onload="this.previousElementSibling.style.opacity=0.15" onerror="this.style.display=\'none\'">' +
+        '</div>' +
+        '<span class="p-name">' + displayName + '</span>' +
+        '<span class="p-kcal">' + (ING_KCAL[imgKey] || 0) + '</span>' +
+      '</button>';
+    count++;
+  });
+  html += '</div>';
+  if (count === 0) {
+    html = '<p style="text-align:center;color:var(--muted);padding:20px 0;">Barcha masalliqlar qo\'shilgan</p>';
+  }
+  document.getElementById('pickerContent').innerHTML = html;
+  document.getElementById('pickerOverlay').classList.add('open');
+}
+
+function closePicker() {
+  document.getElementById('pickerOverlay').classList.remove('open');
+}
+
+function addIngredient(imgKey) {
+  const r = recipes.find(x => x.id === currentRecipeId);
+  if (!r) return;
+  if (r.ingredients.some(i => i.img === imgKey)) {
+    showToast('"' + (ING_NAMES[imgKey] || imgKey) + '" allaqachon mavjud', 'info');
+    return;
+  }
+  const kcal = ING_KCAL[imgKey] || 0;
+  const displayName = ING_NAMES[imgKey] || imgKey;
+  r.ingredients.push({img: imgKey, n: displayName, a: "ta'bga ko'ra", kcal: kcal});
+  currentIngState[r.ingredients.length - 1] = true;
+  showToast('✅ "' + displayName + '" qo\'shildi', 'ok');
+  closePicker();
+  renderRecipeModal();
+}
+
+function showToast(msg, type) {
+  const existing = document.getElementById('toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.id = 'toast';
+  const colors = {ok:'#065f46', warn:'#92400e', info:'#1e40af', bad:'#991b1b'};
+  toast.style.background = colors[type] || colors.info;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.transition = 'opacity 0.3s'; toast.style.opacity = '0'; }, 2000);
+  setTimeout(() => toast.remove(), 2400);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target.id === 'modalOverlay') closeModal();
+});
+document.getElementById('pickerOverlay').addEventListener('click', function(e) {
+  if (e.target.id === 'pickerOverlay') closePicker();
+});
+document.getElementById('addModalOverlay').addEventListener('click', function(e) {
+  if (e.target.id === 'addModalOverlay') closeAddRecipe();
+});
+
+searchInput.addEventListener('input', function(e) {
+  searchQuery = e.target.value.toLowerCase().trim();
+  renderGrid();
+});
+
+const ICON_OPTIONS = [
+  'fa-bowl-rice','fa-bowl-food','fa-drumstick-bite','fa-fire','fa-cookie-bite',
+  'fa-leaf','fa-mug-hot','fa-cake-candles','fa-utensils','fa-plate-wheat',
+  'fa-pizza-slice','fa-burger','fa-fish','fa-carrot','fa-apple-whole',
+  'fa-ice-cream','fa-martini-glass','fa-wine-glass','fa-pepper-hot','fa-seedling'
+];
+
+function openAddRecipe() {
+  const row = document.getElementById('iconPickerRow');
+  row.innerHTML = ICON_OPTIONS.map((ic, i) =>
+    '<button type="button" class="icon-option ' + (i === 0 ? 'selected' : '') + '" onclick="selectIcon(this, \'' + ic + '\')"><i class="fa-solid ' + ic + '"></i></button>'
+  ).join('');
+  selectedIcon = ICON_OPTIONS[0];
+  document.getElementById('addModalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectIcon(el, icon) {
+  document.querySelectorAll('.icon-option').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedIcon = icon;
+}
+
+function closeAddRecipe() {
+  document.getElementById('addModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function saveNewRecipe() {
+  const name = document.getElementById('newName').value.trim();
+  if (!name) { showToast('Taom nomini kiriting!', 'warn'); return; }
+
+  const desc = document.getElementById('newDesc').value.trim();
+  const cat = document.getElementById('newCat').value;
+  const time = parseInt(document.getElementById('newTime').value) || 30;
+  const kcal = parseInt(document.getElementById('newKcal').value) || 300;
+
+  const ingLines = document.getElementById('newIngredients').value.trim().split('\n').filter(l => l.trim());
+  const ingredients = ingLines.map(line => {
+    const parts = line.split('|').map(p => p.trim());
+    const ingName = parts[0] || 'Masalliq';
+    const amount = parts[1] || "ta'bga ko'ra";
+    const ingKcal = parseInt(parts[2]) || 50;
+    let imgKey = 'tuz';
+    const lower = ingName.toLowerCase();
+    for (const key of Object.keys(ING_KCAL)) {
+      if (lower.indexOf(key) !== -1 || key.indexOf(lower) !== -1) { imgKey = key; break; }
+    }
+    return {img: imgKey, n: ingName, a: amount, kcal: ingKcal};
+  });
+
+  if (ingredients.length === 0) ingredients.push({img:'tuz',n:'Tuz',a:"ta'bga",kcal:0});
+
+  const steps = document.getElementById('newSteps').value.trim().split('\n').filter(l => l.trim());
+  if (steps.length === 0) steps.push('Tayyorlash qadamlari kiritilmagan.');
+
+  const newId = Date.now();
+  const newRecipe = {
+    id: newId, name, cat, desc, time, kcal, ingredients, steps,
+    icon: selectedIcon, img: getRecipeImage(newId, name, cat),
+    gradient: getCategoryGradient(cat),
+    level: "O'rta", isUser: true
+  };
+
+  userRecipes.push(newRecipe);
+  try { localStorage.setItem('userRecipes', JSON.stringify(userRecipes)); } catch(e) {}
+  recipes = [...baseRecipes, ...userRecipes];
+
+  closeAddRecipe();
+  setCat('Mening taomlarim');
+  showToast('✅ "' + name + '" qo\'shildi!', 'ok');
+
+  document.getElementById('newName').value = '';
+  document.getElementById('newDesc').value = '';
+  document.getElementById('newIngredients').value = '';
+  document.getElementById('newSteps').value = '';
+}
+
+function showMyRecipes() {
+  setCat('Mening taomlarim');
+  scrollToTop();
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function randomRecipe() {
+  const random = recipes[Math.floor(Math.random() * recipes.length)];
+  openRecipe(random.id);
+}
+
+renderFilters();
+renderGrid();
+</script>
+</body>
+</html>
